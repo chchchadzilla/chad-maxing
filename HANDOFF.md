@@ -337,3 +337,21 @@ project names.
     pages has its own card drawn in the style of the office's project cards (`site/assets/og/`, 4.2 MB in total).
 70. "See it in the office" on a work page opens the office with that work's card up (`?work=CK-031`). The works
     index in the office links to the plain page.
+
+**Going live (12 December 2026)**
+
+71. Chad supplied his own illustration for the social preview. It replaced the door card on the home page (source
+    kept at `devtools/ref/og-source.jpg`, fitted to 1200x630 with no lettering cut). The facts on it went into the
+    profile data: Chief Innovation & Technology Officer, full-stack developer, founder of ConversaTrait and SharkSale.
+72. Hosting is a Cloudflare Worker with static assets, not a Pages project. The current Wrangler steers new sites
+    that way, and it lets `wrangler.jsonc` attach `chad.mx` and `www.chad.mx` and create their DNS records in the
+    same deploy. Chad approved the Cloudflare sign-in himself. The existing project in his account was not touched.
+73. Deploys are by direct upload (`npx wrangler deploy`), not wired to GitHub. Connecting the repository would need
+    Chad to authorise Cloudflare's GitHub app; it can be added later.
+74. Found on the live site and fixed: Cloudflare's static hosting ignored Range requests (a request for 100 bytes of
+    the film returned all 8 MB). `cloudflare/worker.js` now answers them for the video folder only. Checked live:
+    206 for start, middle, tail and suffix ranges, 416 past the end.
+75. Checked live: home, `/works/`, a work page, the 404 page, robots, sitemap, `llms.txt`, the share image,
+    Brotli, cache headers, `www`, a full browser walk to the booted PC with no console errors, and that requests
+    with GPTBot, ClaudeBot, PerplexityBot and Googlebot user agents get the pages (a user-agent test from this
+    machine; the dashboard setting is still worth a look).

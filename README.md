@@ -22,30 +22,42 @@ from disk does not work (modules and the import map need http).
 
 ## Deploy it
 
-The site is the contents of `site/`. Nothing is built. It is set up for **Cloudflare Pages at `chad.mx`**.
+The site is live at **https://chad.mx**, on Cloudflare (free plan), as a Worker with static assets named
+`chad-maxing`. To publish a change:
 
-1. In the Cloudflare dashboard, add `chad.mx` as a site and point the domain's nameservers at Cloudflare (the
-   dashboard shows the two nameservers to enter at the registrar).
-2. Workers & Pages > Create > Pages > Upload assets. Name the project and upload the `site` folder. With the
-   command line instead: `npx wrangler pages deploy site --project-name <name>`.
-3. In the Pages project, Custom domains > Set up a domain > `chad.mx`. Cloudflare creates the DNS record and the
-   certificate.
+```
+npx wrangler deploy
+```
 
-Cloudflare already does what the site needs: https, compression, Range requests for the film, and the right MIME
-type for ES modules. `site/_headers` sets the cache lifetimes. The free plan's limits (25 MB a file, 20,000 files)
-are far away: the largest file is the 7.8 MB film and there are about 390 files.
+That uploads `site/` as it is (nothing is built) using the settings in `wrangler.jsonc`. The first time on a new
+machine, run `npx wrangler login` and approve it in the browser. Pushing to GitHub does not deploy; the two are
+separate steps.
+
+How it is set up:
+
+- `wrangler.jsonc` attaches `chad.mx` and `www.chad.mx` as custom domains. Cloudflare made the DNS records and the
+  certificates.
+- `cloudflare/worker.js` is the only server code. Cloudflare's static hosting answers a Range request with the whole
+  file, which stops the film seeking and stops iPhones playing it, so this Worker handles Range for
+  `/assets/video/*` only. Every other request is served as a plain file and never touches it.
+- `site/_headers` sets cache lifetimes: 30 days for `vendor/`, 7 for `assets/`. Nothing is cached forever because
+  file names are not hashed.
+- A wrong address gets `site/404.html`. Addresses ending in `.html` redirect to the short form
+  (`/dev/os.html` becomes `/dev/os`).
+- Cloudflare compresses text with Brotli. About 5.3 MB of text loads before the door opens (three.js is 2.1 MB of
+  it); it travels as roughly a third of that.
 
 Things to know:
 
-- **The domain is written in one place**: the canonical link and the two share-card tags in `site/index.html`
-  (`https://chad.mx/`). Everything else is relative, so the folder also works on any other static host or in a
-  sub-folder (checked with `devtools/qa/lead-deploy-subpath.mjs`).
-- About 5.3 MB of text loads before the door opens (three.js is 2.1 MB of it). Compressed it is roughly a third.
-- The film is never preloaded. It streams when the TV or the media player asks for it.
-- `site/dev/os.html` is the OS on its own page, used by the QA drivers. It ships unless you leave the `dev` folder
-  out of the upload. Nothing links to it.
-- Open `https://chad.mx/` in a private window after the first deploy and paste the link into a chat app to see the
-  share card.
+- **The domain is written in one place**: the generator (`ORIGIN` in `devtools/gen-seo.mjs`) writes it into the
+  canonical links, share tags, sitemap and `llms.txt`. Everything the site loads is a relative path.
+- Cloudflare adds its own Web Analytics script to pages on this domain. It is the only request that leaves the
+  site. Turn it off in the dashboard under Analytics & Logs > Web Analytics if you do not want it.
+- `site/dev/os.html` is the OS on its own page, used by the QA drivers. It is deployed but nothing links to it and
+  search engines are told to skip it.
+- After a deploy, `node qa/lead-live.mjs` (from `devtools/`) walks the live site: enter, TV, PC boot, console errors.
+- Share previews are cached by each app. To refresh one after changing the image, use the platform's own tool
+  (LinkedIn Post Inspector, Facebook Sharing Debugger).
 
 ### Decided
 

@@ -1,0 +1,22 @@
+// Smoke test of the deployed site. Run with cwd = devtools:  node qa/lead-live.mjs [https://chad.mx]
+import { chromium } from 'playwright-core';
+const B = process.argv[2] || 'https://chad.mx';
+const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
+const page = await b.newPage({ viewport: { width: 1280, height: 800 } });
+const errs = [], bad = []; let bytes = 0, reqs = 0;
+page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.type() + ': ' + m.text().slice(0, 160)); });
+page.on('response', (r) => { reqs++; if (r.status() >= 400) bad.push(r.status() + ' ' + r.url()); const h = r.headers()['content-length']; if (h) bytes += +h; if (!r.url().startsWith(B) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) bad.push('OFFSITE ' + r.url()); });
+const t0 = Date.now();
+await page.goto(B + '/?go', { waitUntil: 'load' });
+await page.waitForFunction(() => document.getElementById('loader').classList.contains('done'), null, { timeout: 120000 });
+console.log('entered after', Date.now() - t0, 'ms;', reqs, 'requests;', (bytes / 1e6).toFixed(2), 'MB on the wire');
+const p = async (v, ms) => { await page.evaluate((v) => window.__setScroll(v), v); await page.waitForTimeout(ms); };
+await p(0.57, 6000);
+console.log('tv:', JSON.stringify(await page.evaluate(() => { const v = window.__office.room.tv?.video || document.querySelector('video'); return { station: window.__office.state.station, tvOn: window.__office.state.tvOn, video: v ? { ready: v.readyState, dur: Math.round(v.duration || 0), seekable: v.seekable.length ? Math.round(v.seekable.end(0)) : 0 } : null }; })));
+await page.screenshot({ path: 'shots/live-tv.png' });
+await p(0.99, 14000);
+console.log('pc:', JSON.stringify(await page.evaluate(() => ({ station: window.__office.state.station, os: window.__os?.state, icons: document.querySelectorAll('.os-icon').length, works: (() => { let n = 0; try { window.__os.fs.walk('C:\\Projects', () => { n++; }); } catch {} return n; })() }))));
+await page.screenshot({ path: 'shots/live-pc.png' });
+console.log('perf', JSON.stringify(await page.evaluate(() => window.__office.engine.perf)));
+console.log('BAD', bad.length, JSON.stringify(bad.slice(0, 5)), '| CONSOLE', errs.length, JSON.stringify(errs.slice(0, 5)));
+await b.close();

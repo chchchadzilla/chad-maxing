@@ -1,0 +1,19 @@
+// Cloudflare deploy settings. The site is plain files in ./site and nothing is built. The one Worker script only
+// answers Range requests for the film (see cloudflare/worker.js); every other request is served as a plain file.
+//   npx wrangler deploy
+{
+  "name": "chad-maxing",
+  "compatibility_date": "2026-12-01",
+  "main": "cloudflare/worker.js",
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/assets/video/*"],
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "chad.mx", "custom_domain": true },
+    { "pattern": "www.chad.mx", "custom_domain": true }
+  ]
+}
