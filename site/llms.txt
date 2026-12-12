@@ -1,0 +1,93 @@
+# Chad Keith
+
+> Chad Keith is the CITO at Fortuity and a builder with 105 shipped works: AI psychometrics (ConversaTrait), sales tooling (SharkSale), agent and developer tooling (Chode), meeting intelligence for Discord, browser utilities and a pile of websites. Before the software he spent ten years as the drummer of the thrash metal band Jameson.
+
+This site (https://chad.mx) is Chad Keith's portfolio. The home page is a first-person 3D office with a working retro PC ("Chadows 95"); the pages below are the same facts as plain HTML.
+
+- Also known as: chadpkeith, chchchadzilla, Chad P. Keith
+- Role: CITO at Fortuity
+- GitHub: https://github.com/chchchadzilla
+- LinkedIn: https://www.linkedin.com/in/chadpkeith
+- Music: drummer of the thrash metal band Jameson for ten years
+- All 105 works on one page: https://chad.mx/works/
+
+## Flagship AI & Psychometrics
+
+- [ConversaTrait](https://chad.mx/works/conversatrait/): SaaS Web Platform. 29-mode AI psychometrics platform analyzing natural conversation logs to predict Big Five, MBTI, Enneagram, IQ, EQ, VCCA, REAR, and SSCAR. (https://conversatrait.com)
+- [ConversaTrait Marketing Site](https://chad.mx/works/conversatrait-marketing-site/): Website. Dedicated public marketing and landing page (conversatrait.com / index2.html) presenting the behavioral psychometrics science and product tiers. (https://conversatrait.com)
+- [SharkSale](https://chad.mx/works/sharksale/): Discord Voice Bot. Full-duplex voice-to-voice AI sales buyer roleplay bot in Discord with real-time barge-in interruption, 2,304 personas, 10 difficulty levels, and 6-dimension SharkScore. (https://sharksale.pro)
+- [SharkSale Web](https://chad.mx/works/sharksale-web/): SaaS Web App. Browser-native version of SharkSale (sharksale.pro / app.sharksale.pro) with WebRTC audio, LinkedIn OAuth, Stripe billing, transcript generation, and cohort tracking. (https://app.sharksale.pro, https://sharksale.pro)
+
+## Agent Fleet & Developer Tooling
+
+- [OSiris Agent OS](https://chad.mx/works/osiris-agent-os/): OS Specification & Prompt. Agent-first operating system specification treating autonomous AI agents as first-class citizens with signed intents, budget envelopes, Four Barriers, and SystemRAG.
+- [C-C-C-COOLASSAPP](https://chad.mx/works/c-c-c-coolassapp/): Web Dashboard. Real-time mission-control dashboard for engineering teams to orchestrate fleets of up to 10 concurrent AI coding agents per developer with failure logging. (https://github.com/chchchadzilla/C-C-C-COOLASSAPP)
+- [chad code (chode CLI)](https://chad.mx/works/chad-code-chode-cli/): CLI Coding Agent. Provider-agnostic terminal AI coding assistant with chode import/migrate for Claude Code/Cursor/Windsurf, ORDER repo hygiene, conscience memory, and diff permission gates. (https://github.com/chchchadzilla/chode)
+- [TokenEcho](https://chad.mx/works/tokenecho/): Observability Lab. Open-source LLM mechanistic interpretability and observability lab capturing activations, logits, residual streams, and attention maps with beacon provenance.
+- [Agentic RAG Demo Toolkit](https://chad.mx/works/agentic-rag-demo-toolkit/): Full-Stack Reference App. Production-shaped grounded RAG reference stack with low-temperature refusal guardrails, exact PDF page/line citations, and deterministic calculator tools. (https://github.com/chchchadzilla/Agentic-RAG-Demo-Toolkit)
+- [Swarm-Boss (Agent Swarm Guide & Script)](https://chad.mx/works/swarm-boss-agent-swarm-guide-script/): Orchestration Script & Guide. 33-page field guide ('How to Boss Around a Swarm of AI Agents') paired with a multi-agent orchestration script for parallel software delivery. (https://github.com/chchchadzilla/swarm-boss)
+- [ComfyUI-ChomfyNodes](https://chad.mx/works/comfyui-chomfynodes/): ComfyUI Node Pack. Curated custom ComfyUI nodes for wildcard prompt assembly, file-driven generation, and counters built for dynamic Flux workflows. (https://github.com/chchchadzilla/ComfyUI-ChomfyNodes)
+- [WP Plugin Generator](https://chad.mx/works/wp-plugin-generator/): WordPress Meta-Plugin. WordPress plugin that generates and scaffolds new WordPress plugins from natural-language requests so developers jump straight to features. (https://github.com/chchchadzilla/wp-plugin-generator)
+- [openclaw-codestats](https://chad.mx/works/openclaw-codestats/): IDE / Agent Plugin. Plugin that pulses every AI agent write/edit tool call to Code::Stats so the developer earns coding XP while the agent works. (https://github.com/chchchadzilla/openclaw-codestats)
+- [Handy Dictation Post-Processor](https://chad.mx/works/handy-dictation-post-processor/): CLI / Pipeline. Rewritten dictation post-processing engine cleaning raw voice transcripts into structured text and commands.
+
+## Claude Skills & Prompt Systems
+
+- [mimic-my-writing (Claude Skill)](https://chad.mx/works/mimic-my-writing-claude-skill/): Claude Skill. Quantitative voice-fingerprinting skill analyzing writing samples to reproduce exact sentence cadence, vocabulary, and tone. (https://github.com/chchchadzilla/mimic-my-writing)
+- [skill-auto-router (Claude Skill)](https://chad.mx/works/skill-auto-router-claude-skill/): Claude Skill. Automatic skill discovery and routing skill matching user intent to the optimal installed agent skill. (https://github.com/chchchadzilla/skill-auto-router)
+- [claude-spend-friend (Claude Skill)](https://chad.mx/works/claude-spend-friend-claude-skill/): Claude Skill. Reusable agent skill for monitoring, estimating, and controlling token usage and API spend during multi-agent runs. (https://github.com/chchchadzilla/claude-spend-friend)
+- [three-file-memory (Claude Skill)](https://chad.mx/works/three-file-memory-claude-skill/): Claude Skill. Structured three-file persistent memory pattern enabling coding agents to retain decisions, context, and state across sessions. (https://github.com/chchchadzilla/three-file-memory)
+- [Build-Effort Receipts Skill](https://chad.mx/works/build-effort-receipts-skill/): Claude Skill & Script. Automated build-effort receipt generator attaching standardized effort baselines and verifiable build metrics to every project.
+
+## Autonomous Lead Gen & CRM
+
+- [SharkLeads](https://chad.mx/works/sharkleads/): Full-Stack CRM Engine. Autonomous B2B lead enrichment engine scraping 4+ sources, running a 6-stage AI pipeline (T1-T5 scoring), and feeding prospect profiles into SharkSale for practice.
+- [LeadScraper VX](https://chad.mx/works/leadscraper-vx/): Desktop App. Retro-premium, local-first Google Maps lead engine steered by plain-English briefs with owner/email enrichment and AI confidence tiers.
+
+## Discord Voice & Meeting Intelligence
+
+- [SecondLog](https://chad.mx/works/secondlog/): Discord Bot. Real-time, local, consent-based Discord meeting notetaker capturing per-user audio streams and text chat into a live-updating HTML timeline and styled PDF.
+- [VC-Concierge](https://chad.mx/works/vc-concierge/): Discord Event OS. Live Discord event operating system for roundtables featuring participant memory cards, merged voice/text timelines, and !moments/!actions/!pulse commands.
+- [StevenApollo](https://chad.mx/works/stevenapollo/): Discord Bot. Discord bot logging voice and text conversations per speaker, merging them chronologically, and issuing periodic live updates and final AI narrative summaries.
+- [ChatRobber](https://chad.mx/works/chatrobber/): Discord Bot. Discord bot that follows a target user across voice channels, merges voice transcripts and text chat chronologically, and delivers live updates/summaries via DM. (https://github.com/chchchadzilla/ChatRobber)
+- [StaffLens](https://chad.mx/works/stafflens/): Discord Hiring Bot. Autonomous AI voice interview screening bot evaluating applicant clarity, problem-solving, and cultural fit while flagging blame-shifting or evasion.
+- [STARCoach](https://chad.mx/works/starcoach/): Discord Coaching Bot. Free, open-source Discord bot conducting live behavioral voice interviews using the STAR method with contextual follow-ups and structured grading. (https://github.com/chchchadzilla/STARCoach)
+- [DixporD](https://chad.mx/works/dixpord/): CLI Exporter. Command-line Discord chat log exporter supporting user/bot tokens, cross-server keyword search, multi-user filtering, and TXT/Markdown/PDF export. (https://github.com/chchchadzilla/dixpord)
+
+## Browser, Privacy & Local Utilities
+
+- [Chadobe Keithrobat](https://chad.mx/works/chadobe-keithrobat/): Single-File Web App. 100% local, browser-native PDF editor in a single 156 KB HTML file with exact font matching, content-aware fill, AcroForm editing, and 3-step signature smoothing. (https://pdfyourmom.com, https://github.com/chchchadzilla/ChadobeKeithrobat)
+- [Robot Content Librarian](https://chad.mx/works/robot-content-librarian/): Local Web App. Local-first research archive scoring creator videos/courses against user Profile Facts before download, indexing transcripts in SQLite/Qdrant for Signal Briefs. (https://github.com/chchchadzilla/Robot-Content-Librarian)
+- [Suno Song Downloaderist](https://chad.mx/works/suno-song-downloaderist/): CLI Utility. Parallel music library downloader preserving MP3/WAV/MP4 files, lyrics, style prompts, cover art, and full ID3 metadata in neat per-song folders. (https://github.com/chchchadzilla/suno-song-downloaderist)
+- [What Tab Is Playing Music Right Now](https://chad.mx/works/what-tab-is-playing-music-right-now/): Chrome Extension. Single-purpose Chrome extension that immediately activates and brings whichever browser tab is currently playing audio to the front window. (https://github.com/chchchadzilla/WhatTheFIsPlayingMusicRightNow)
+- [Windows-Bluetooth-Fixer](https://chad.mx/works/windows-bluetooth-fixer/): PowerShell Diagnostic Tool. Automated Windows Bluetooth troubleshooter diagnosing USB stack, radio, drivers, services, policies, power settings, and Kernel-PnP timeline to apply fixes. (https://github.com/chchchadzilla/Windows-Bluetooth-Fixer)
+
+## Websites & Client Web Builds
+
+- [my-name-sucks-dot-com (mynamesucks.com)](https://chad.mx/works/my-name-sucks-dot-com-mynamesucks-com/): Portfolio Website. Primary founder & builder showcase site ('Guest One Sheet') highlighting ConversaTrait, SharkSale, 420k+ solo LOC, and 20+ shipped tools and client sites. (https://mynamesucks.com, https://github.com/chchchadzilla/my-name-sucks-dot-com)
+- [Chad Keith Portfolio (acceptbl)](https://chad.mx/works/chad-keith-portfolio-acceptbl/): Portfolio Website. GitHub Pages developer & entrepreneur portfolio site (chchchadzilla.github.io/acceptbl/) chronicling AI systems, operations leadership, and creative background. (https://chchchadzilla.github.io/acceptbl/)
+
+## Security, Infrastructure & Performance
+
+- [Numba Dark-Pool Optimization](https://chad.mx/works/numba-dark-pool-optimization/): HPC Numerical Kernel. High-performance optimization of dark-pool financial simulation code eliminating Python loop bottlenecks via Numba JIT compilation.
+- [Combinatorial LoRA Pipeline](https://chad.mx/works/combinatorial-lora-pipeline/): ML Training Pipeline. Combinatorial LoRA composition pipeline reducing ~941M target model variants down to ~50 modular components.
+- [4TB Cloud & GDrive Backup Scripts](https://chad.mx/works/4tb-cloud-gdrive-backup-scripts/): PowerShell Backup Suite. Automated multi-terabyte workstation backup scripts (Backup-4tb-to-cloud.ps1 and Backup-4tb-to-gdrive.ps1) ensuring off-machine redundancy.
+
+## Fortuity CITO Systems & Workflows
+
+- [ExporTeams (Microsoft Teams Bot)](https://chad.mx/works/exporteams-microsoft-teams-bot/): Microsoft Teams Bot. Open-source Teams bot any user can DM to export their own chats/channels (PDF, Word, Excel, Markdown, TXT + images) directly to OneDrive with zero admin-wide token. (https://github.com/chchchadzilla/ExporTeams)
+- [Twilio Wake-Call & Schedule-Call Automation](https://chad.mx/works/twilio-wake-call-schedule-call-automation/): Voice Reminder Script. Automated Twilio voice-call reminder and wake-up scheduler placing outbound programmatic phone calls for critical deadlines.
+
+## Behavioral, Consumer & Experimental
+
+- [FOCAL Wearable Intelligence](https://chad.mx/works/focal-wearable-intelligence/): Wearable AI Platform. Privacy-first wearable intelligence for Meta AI glasses using local face detection, 0.8/0.2 biometric-text hybrid matching, BIPA/CCPA geofencing, and append-only audit logs.
+- [Squirrel Wrangler](https://chad.mx/works/squirrel-wrangler/): ADHD Task Web App. ADHD-native task management system logging 'squirrel moments' and 'hyperfocus tunnels', mapping creative tangents to active projects without visual clutter.
+- [Chalendar Calendar](https://chad.mx/works/chalendar-calendar/): Cross-Platform App Spec. Master specification and architectural blueprint for a privacy-engineered cross-platform calendar system.
+- [Project Apex (AFCTE) / Stems-to-MIDI](https://chad.mx/works/project-apex-afcte-stems-to-midi/): Audio-Forensic AI Blueprint. Genre-conditioned compound-event audio transcription engine designed to separate and transcribe extreme metal guitar/kick/bass mixes into MIDI and tab.
+- [goBrr / BrrOS](https://chad.mx/works/gobrr-brros/): Digital Product Storefront. Digital product empire template and storefront bundling 'The Original Brr Pack', 'BrrOS' Notion workspace, and 'Faceless Brr' content scripts.
+- [Cosbuilder](https://chad.mx/works/cosbuilder/): SaaS Web Platform. Premium cosplay build-management platform allowing makers to organize references, document progress, and export character-themed competition build books.
+- [TenTenTenTwenty (TTTT)](https://chad.mx/works/tentententwenty-tttt/): Creator Discovery Engine. Cross-platform semantic search engine discovering social creators across 7 platforms (TikTok, LinkedIn, Reddit, etc.) with authenticity scoring and virality analytics.
+- [Antiqueasy.com](https://chad.mx/works/antiqueasy-com/): Inventory Web App. SaaS web platform for antique tracking, product valuation, and structured inventory management. (https://antiqueasy.com)
+- [AutoUnderStandLips](https://chad.mx/works/autounderstandlips/): Mobile Accessibility Prototype. Mobile-first communication assistant translating short English phrases into normalized text, curated ASL video clips (with fingerspelling fallback), and lip visuals.
+- [OctoTetris](https://chad.mx/works/octotetris/): Web Game Engine. Octagonal Tetris variant where pieces fall from four edges, using truncated-square tiling math to score multipliers across rows, columns, and two diagonals.
+- [autodeploywebsiteboy5000](https://chad.mx/works/autodeploywebsiteboy5000/): Deployment Toolkit. Automation roadmap and reference toolkit automating website template packaging, hosting deployment, DNS updates, SSL enablement, and rollbacks.

@@ -6,3 +6,7 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+/llms.txt
+  Content-Type: text/markdown; charset=utf-8
+/dev/*
+  X-Robots-Tag: noindex

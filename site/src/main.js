@@ -235,6 +235,8 @@ async function main() {
   };
   const startP = qs.get('p') ?? ({ '#whiteboard': 0.365, '#tv': 0.57, '#desk': 0.77, '#computer': 0.99 })[location.hash];
   if (startP != null) requestAnimationFrame(() => scroll.jump(Number(startP)));
+  const askedWork = (qs.get('work') || '').toUpperCase();
+  if (PROJECTS.some((p) => p.id === askedWork)) bus.on('enter', () => setTimeout(() => ui.showProject(askedWork), 600));
   if (qs.has('go') || navigator.webdriver) enter();
   else {
     const b = $('#btn-enter');

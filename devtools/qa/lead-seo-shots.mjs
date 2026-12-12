@@ -1,0 +1,10 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ channel: 'chrome', headless: true });
+const errs = [];
+const shot = async (url, out, size, full = false) => { const p = await b.newPage({ viewport: { width: size[0], height: size[1] } }); p.on('console', (m) => { if (m.type() === 'error') errs.push(url + ' ' + m.text()); }); p.on('requestfailed', (r) => errs.push('FAILED ' + r.url())); p.on('response', (r) => { if (r.status() >= 400) errs.push(r.status() + ' ' + r.url()); }); await p.goto('http://127.0.0.1:4319' + url, { waitUntil: 'networkidle' }); await p.screenshot({ path: 'shots/' + out, fullPage: full }); await p.close(); };
+await shot('/works/', 'seo-works.png', [1280, 900]);
+await shot('/works/chatrobber/', 'seo-work.png', [1280, 900]);
+await shot('/works/conversatrait/', 'seo-work-phone.png', [390, 844]);
+await shot('/404.html', 'seo-404.png', [1280, 700]);
+console.log('ERRS', errs.length, JSON.stringify(errs.slice(0, 5)));
+await b.close();

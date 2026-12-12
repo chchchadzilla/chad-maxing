@@ -311,3 +311,29 @@ Each finding was reproduced with the reviewer's own script, fixed, and re-run. T
     Cloudflare at `chad.mx`. Commits use his GitHub no-reply address, not his work address. The branch is `main`.
 63. The privacy review's item-by-item list was moved to a git-ignored local file before the first push, because in a
     public repository it would read as a guide to the most sensitive wording.
+
+**Search, share cards and AI answers (12 December 2026)**
+
+Chad asked for a good social thumbnail and for the site to come up for his name, his handles, his old band and his
+project names.
+
+64. A WebGL scene is invisible to most crawlers, and AI crawlers do not run JavaScript at all. So every fact also
+    exists as plain HTML, written by `devtools/gen-seo.mjs` from the works data and committed (the site still has
+    no build step): `/works/` lists all 105 works, and 51 works have a page of their own at `/works/<slug>/`.
+65. Which works get a page: personal and open-source ones. The 50 employer and client works are on the list by name,
+    type and stack only, without their descriptions, because a search page per item would advertise a company's
+    internals. Four personal works the privacy review flagged (CK-035, CK-041, CK-042, CK-096) are listed but have
+    no page. One switch in the generator (`SHOW_EMPLOYER_DETAIL`) reverses the first choice.
+66. Structured data: the home page is a `ProfilePage` for a `Person` (name, the handles chadpkeith and
+    chchchadzilla, role, employer, GitHub and LinkedIn as `sameAs`, the band as `memberOf`). Work pages are
+    `SoftwareSourceCode` or `CreativeWork` with breadcrumbs, linked back to the person.
+67. Facts Chad gave in chat and nowhere else in the data: he drummed for ten years in the thrash metal band Jameson;
+    pdfyourmom.com is Chadobe Keithrobat (added to CK-036 as its live link); LinkedIn is linkedin.com/in/chadpkeith.
+    They live in `ABOUT` in the generator.
+68. Also written: `sitemap.xml`, `robots.txt` (everyone allowed, AI crawlers included; `/dev/` excluded),
+    `llms.txt` (a plain summary for AI tools), a real `404.html` (without one, Cloudflare Pages answers every
+    wrong address with the home page), `favicon.svg` and a touch icon.
+69. Share cards: the home card is the opening door shot with one readable line and the domain. Each of the 51 work
+    pages has its own card drawn in the style of the office's project cards (`site/assets/og/`, 4.2 MB in total).
+70. "See it in the office" on a work page opens the office with that work's card up (`?work=CK-031`). The works
+    index in the office links to the plain page.

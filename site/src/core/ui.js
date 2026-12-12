@@ -129,7 +129,7 @@ function indexView() {
   setTimeout(() => input.focus({ preventScroll: true }), 80);
   return h('article', { class: 'toon-card index-card' },
     h('button', { class: 'card-x', 'aria-label': 'Close', onclick: closeModal, text: '×' }),
-    h('header', {}, h('h2', { text: 'Everything Chad has built' }), h('div', { class: 'ix-tools' }, input, count)),
+    h('header', {}, h('h2', { text: 'Everything Chad has built' }), h('div', { class: 'ix-tools' }, input, count, h('a', { class: 'ix-plain', href: './works/', text: 'Plain page' }))),
     list);
 }
 

@@ -58,6 +58,29 @@ Things to know:
 `PRIVACY-REVIEW.local.md` (git-ignored, on Chad's machine only) lists the works whose descriptions mention client
 situations, internal systems or dollar figures, with the exact phrases. Those are Chad's calls.
 
+## Search pages and share cards
+
+Crawlers cannot read the 3D scene, so the same facts exist as plain pages: `/works/` (all 105 works) and one page
+per public work, with structured data, a sitemap, `robots.txt`, `llms.txt` and a share card each. They are
+generated from `site/data/projects.js` and committed. After changing the data:
+
+```
+node devtools/gen-seo.mjs --cards     # needs the dev server on 4319 and npm install in devtools/
+node devtools/qa/lead-seo-check.mjs   # run from devtools/: every page, link, card and schema block
+```
+
+Personal facts (handles, profiles, the band) are in `ABOUT` at the top of the generator.
+
+Things only Chad can do, which matter more than anything on the page:
+
+1. Add `https://chad.mx` to the GitHub profile, the LinkedIn profile, and the README or footer of each public project
+   (conversatrait.com, sharksale.pro, pdfyourmom.com, the GitHub repos). Links from pages that already rank for
+   those names are what make chad.mx rank for them.
+2. Add the site to Google Search Console and Bing Webmaster Tools and submit `https://chad.mx/sitemap.xml`. Bing's
+   index feeds ChatGPT and Copilot.
+3. In Cloudflare, check that AI crawlers are not blocked for the domain (Security > Bots, or AI Crawl Control). New
+   domains can have blocking on by default, which hides the site from AI answers.
+
 ## Check it
 
 ```

@@ -1,0 +1,6 @@
+# Everyone is welcome, search engines and AI crawlers included.
+User-agent: *
+Allow: /
+Disallow: /dev/
+
+Sitemap: https://chad.mx/sitemap.xml
