@@ -1,0 +1,3 @@
+ERR[os-1440] [main] room module "whiteboard" failed ReferenceError: eraserPad is not defined \n     at Module.build (http://127.0.0.1:4319/src/room/whiteboard.js:302:34) \n     at buildRoom (http://127.0.0.1:4319/src/main.js:118:33) \n     at async main (http://127.0.0.1:4319/src/main.js:191:3) @ http://127.0.0.1:4319/src/main.js:119
+REQFAIL[os-1440] http://127.0.0.1:4319/assets/video/tuity-film.mp4 net::ERR_ABORTED
+REQFAIL[os-1440] http://127.0.0.1:4319/assets/video/tuity-film.mp4 net::ERR_ABORTED

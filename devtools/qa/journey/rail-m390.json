@@ -1,0 +1,3318 @@
+[
+ {
+  "p": 0,
+  "station": "door",
+  "entered": false,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   0,
+   1.58,
+   6.5
+  ],
+  "fov": 48,
+  "navOn": "door",
+  "hint": {
+   "op": 0,
+   "vis": "visible",
+   "x": 195,
+   "y": 794,
+   "w": 0,
+   "h": 0,
+   "text": ""
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [
+   {
+    "op": 1,
+    "vis": "visible",
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 844,
+    "text": "Fortuity · Office of the CITO Chad Keith Door's unlocked. Scroll to let yourself"
+   }
+  ],
+  "scrollY": 0,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 20.2,
+   "u": 0.2,
+   "calls": 2304
+  },
+  "door": 0,
+  "arm": false,
+  "shades": 0,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 2.881,
+   "name": "sconce<hall<shell",
+   "at": [
+    0.4,
+    0.2
+   ]
+  },
+  "dir": 1,
+  "target": 0,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0000.png"
+ },
+ {
+  "p": 0.02,
+  "station": "door",
+  "entered": false,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   -0.002,
+   1.58,
+   6.584
+  ],
+  "fov": 48,
+  "navOn": "door",
+  "hint": {
+   "op": 0,
+   "vis": "visible",
+   "x": 195,
+   "y": 794,
+   "w": 0,
+   "h": 0,
+   "text": ""
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [
+   {
+    "op": 1,
+    "vis": "visible",
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 844,
+    "text": "Fortuity · Office of the CITO Chad Keith Door's unlocked. Scroll to let yourself"
+   }
+  ],
+  "scrollY": 203,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 21.6,
+   "u": 0.21,
+   "calls": 1101
+  },
+  "door": 0,
+  "arm": false,
+  "shades": 0,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 2.975,
+   "name": "sconce<hall<shell",
+   "at": [
+    0.6,
+    0.2
+   ]
+  },
+  "dir": 1,
+  "target": 0.02,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0020.png"
+ },
+ {
+  "p": 0.04,
+  "station": "door",
+  "entered": false,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   0,
+   1.58,
+   6.492
+  ],
+  "fov": 48,
+  "navOn": "door",
+  "hint": {
+   "op": 0,
+   "vis": "visible",
+   "x": 195,
+   "y": 794,
+   "w": 0,
+   "h": 0,
+   "text": ""
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [
+   {
+    "op": 1,
+    "vis": "visible",
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 844,
+    "text": "Fortuity · Office of the CITO Chad Keith Door's unlocked. Scroll to let yourself"
+   }
+  ],
+  "scrollY": 405,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 22.3,
+   "u": 0.28,
+   "calls": 1080
+  },
+  "door": 0,
+  "arm": false,
+  "shades": 0,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 2.873,
+   "name": "sconce<hall<shell",
+   "at": [
+    0.4,
+    0.2
+   ]
+  },
+  "dir": 1,
+  "target": 0.04,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0040.png"
+ },
+ {
+  "p": 0.06,
+  "station": "door",
+  "entered": false,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   0.007,
+   1.58,
+   6.225
+  ],
+  "fov": 48.2,
+  "navOn": "door",
+  "hint": {
+   "op": 0,
+   "vis": "visible",
+   "x": 195,
+   "y": 794,
+   "w": 0,
+   "h": 0,
+   "text": ""
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 608,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 22.5,
+   "u": 0.27,
+   "calls": 1106
+  },
+  "door": 0,
+  "arm": true,
+  "shades": 0,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 2.616,
+   "name": "sconce<hall<shell",
+   "at": [
+    0.6,
+    0.2
+   ]
+  },
+  "dir": 1,
+  "target": 0.06,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0060.png"
+ },
+ {
+  "p": 0.08,
+  "station": "door",
+  "entered": false,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   0.03,
+   1.58,
+   5.275
+  ],
+  "fov": 49.5,
+  "navOn": "door",
+  "hint": {
+   "op": 0,
+   "vis": "visible",
+   "x": 195,
+   "y": 794,
+   "w": 0,
+   "h": 0,
+   "text": ""
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 810,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 22.8,
+   "u": 0.36,
+   "calls": 2228
+  },
+  "door": 0.001,
+  "arm": true,
+  "shades": 0,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 1.66,
+   "name": "sconce<hall<shell",
+   "at": [
+    0.6,
+    0.4
+   ]
+  },
+  "dir": 1,
+  "target": 0.08,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0080.png"
+ },
+ {
+  "p": 0.1,
+  "station": "door",
+  "entered": false,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   0.039,
+   1.58,
+   4.408
+  ],
+  "fov": 50.4,
+  "navOn": "door",
+  "hint": {
+   "op": 0,
+   "vis": "visible",
+   "x": 195,
+   "y": 794,
+   "w": 0,
+   "h": 0,
+   "text": ""
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 1013,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 21,
+   "u": 0.33,
+   "calls": 2077
+  },
+  "door": 0.15,
+  "arm": true,
+  "shades": 0,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 0.859,
+   "name": "sconce<hall<shell",
+   "at": [
+    1,
+    -0.2
+   ]
+  },
+  "dir": 1,
+  "target": 0.1,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0100.png"
+ },
+ {
+  "p": 0.12,
+  "station": "door",
+  "entered": false,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   0.028,
+   1.579,
+   4.041
+  ],
+  "fov": 52.8,
+  "navOn": "door",
+  "hint": {
+   "op": 0,
+   "vis": "visible",
+   "x": 195,
+   "y": 794,
+   "w": 0,
+   "h": 0,
+   "text": ""
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 1215,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 20.6,
+   "u": 0.19,
+   "calls": 860
+  },
+  "door": 0.873,
+  "arm": false,
+  "shades": 0,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 0.856,
+   "name": "door<door-pivot<shell",
+   "at": [
+    -1,
+    0.2
+   ]
+  },
+  "dir": 1,
+  "target": 0.12,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0120.png"
+ },
+ {
+  "p": 0.14,
+  "station": "room",
+  "entered": false,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   0.017,
+   1.578,
+   3.687
+  ],
+  "fov": 55.9,
+  "navOn": "room",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 75,
+   "y": 763,
+   "w": 241,
+   "h": 23,
+   "text": "drag to look around · click anything"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 1418,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 18.8,
+   "u": 0.21,
+   "calls": 1990
+  },
+  "door": 1.6,
+  "arm": false,
+  "shades": 0,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 2.959,
+   "name": "rug<furniture",
+   "at": [
+    0,
+    -1
+   ]
+  },
+  "dir": 1,
+  "target": 0.14,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0140.png"
+ },
+ {
+  "p": 0.16,
+  "station": "room",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   0.017,
+   1.579,
+   3.339
+  ],
+  "fov": 57.9,
+  "navOn": "room",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 75,
+   "y": 763,
+   "w": 241,
+   "h": 23,
+   "text": "drag to look around · click anything"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 1620,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 17.8,
+   "u": 0.19,
+   "calls": 1927
+  },
+  "door": 1.749,
+  "arm": false,
+  "shades": 0,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": null,
+   "name": "",
+   "at": null
+  },
+  "dir": 1,
+  "target": 0.16,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0160.png"
+ },
+ {
+  "p": 0.18,
+  "station": "room",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   0.086,
+   1.59,
+   2.53
+  ],
+  "fov": 60.1,
+  "navOn": "room",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 75,
+   "y": 763,
+   "w": 241,
+   "h": 23,
+   "text": "drag to look around · click anything"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 1823,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 19,
+   "u": 0.3,
+   "calls": 673
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 0.195,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 2.902,
+   "name": "rug<furniture",
+   "at": [
+    0,
+    -1
+   ]
+  },
+  "dir": 1,
+  "target": 0.18,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0180.png"
+ },
+ {
+  "p": 0.2,
+  "station": "room",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   0.143,
+   1.599,
+   2.065
+  ],
+  "fov": 61.9,
+  "navOn": "room",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 75,
+   "y": 763,
+   "w": 241,
+   "h": 23,
+   "text": "drag to look around · click anything"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 2026,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 17.2,
+   "u": 0.21,
+   "calls": 1865
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 2.802,
+   "name": "rug<furniture",
+   "at": [
+    0,
+    -1
+   ]
+  },
+  "dir": 1,
+  "target": 0.2,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0200.png"
+ },
+ {
+  "p": 0.22,
+  "station": "room",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   0.153,
+   1.6,
+   1.98
+  ],
+  "fov": 62,
+  "navOn": "room",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 75,
+   "y": 763,
+   "w": 241,
+   "h": 23,
+   "text": "drag to look around · click anything"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [
+   {
+    "op": 1,
+    "vis": "visible",
+    "x": 22,
+    "y": 643,
+    "w": 312,
+    "h": 83,
+    "text": "Touch everything. Shades, lights, clock, couch, cat. If it's in the room, it doe"
+   }
+  ],
+  "scrollY": 2228,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 16.8,
+   "u": 0.14,
+   "calls": 1853
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 2.795,
+   "name": "rug<furniture",
+   "at": [
+    0,
+    -1
+   ]
+  },
+  "dir": 1,
+  "target": 0.22,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0220.png"
+ },
+ {
+  "p": 0.24,
+  "station": "room",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   0.186,
+   1.607,
+   2.05
+  ],
+  "fov": 62,
+  "navOn": "room",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 75,
+   "y": 763,
+   "w": 241,
+   "h": 23,
+   "text": "drag to look around · click anything"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [
+   {
+    "op": 1,
+    "vis": "visible",
+    "x": 22,
+    "y": 643,
+    "w": 312,
+    "h": 83,
+    "text": "Touch everything. Shades, lights, clock, couch, cat. If it's in the room, it doe"
+   }
+  ],
+  "scrollY": 2431,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 16.5,
+   "u": 0.14,
+   "calls": 648
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 2.803,
+   "name": "rug<furniture",
+   "at": [
+    0,
+    -1
+   ]
+  },
+  "dir": 1,
+  "target": 0.24,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0240.png"
+ },
+ {
+  "p": 0.26,
+  "station": "room",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   0.144,
+   1.599,
+   1.985
+  ],
+  "fov": 62,
+  "navOn": "room",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 75,
+   "y": 763,
+   "w": 241,
+   "h": 23,
+   "text": "drag to look around · click anything"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [
+   {
+    "op": 0.9846,
+    "vis": "visible",
+    "x": 22,
+    "y": 643,
+    "w": 312,
+    "h": 83,
+    "text": "Touch everything. Shades, lights, clock, couch, cat. If it's in the room, it doe"
+   }
+  ],
+  "scrollY": 2633,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 16.6,
+   "u": 0.12,
+   "calls": 1847
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 2.795,
+   "name": "rug<furniture",
+   "at": [
+    0,
+    -1
+   ]
+  },
+  "dir": 1,
+  "target": 0.26,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0260.png"
+ },
+ {
+  "p": 0.28,
+  "station": "room",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   -0.027,
+   1.567,
+   1.531
+  ],
+  "fov": 59.5,
+  "navOn": "room",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 75,
+   "y": 763,
+   "w": 241,
+   "h": 23,
+   "text": "drag to look around · click anything"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 2836,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 15.1,
+   "u": 0.14,
+   "calls": 498
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 2.837,
+   "name": "rug<furniture",
+   "at": [
+    0,
+    -1
+   ]
+  },
+  "dir": 1,
+  "target": 0.28,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0280.png"
+ },
+ {
+  "p": 0.3,
+  "station": "whiteboard",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   -0.44,
+   1.489,
+   0.435
+  ],
+  "fov": 50.5,
+  "navOn": "whiteboard",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 84,
+   "y": 763,
+   "w": 221,
+   "h": 23,
+   "text": "click a sticky note · drag to draw"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [
+   {
+    "op": 0.984,
+    "vis": "visible",
+    "x": 18,
+    "y": 643,
+    "w": 312,
+    "h": 83,
+    "text": "The whiteboard Every work, mapped. Grab a marker, flip the board, tap a sticky."
+   }
+  ],
+  "scrollY": 3038,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 15.8,
+   "u": 0.18,
+   "calls": 432
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": null,
+   "name": "",
+   "at": null
+  },
+  "dir": 1,
+  "target": 0.3,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0300.png"
+ },
+ {
+  "p": 0.32,
+  "station": "whiteboard",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   -0.754,
+   1.43,
+   -0.397
+  ],
+  "fov": 44.4,
+  "navOn": "whiteboard",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 84,
+   "y": 763,
+   "w": 221,
+   "h": 23,
+   "text": "click a sticky note · drag to draw"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [
+   {
+    "op": 1,
+    "vis": "visible",
+    "x": 18,
+    "y": 643,
+    "w": 312,
+    "h": 83,
+    "text": "The whiteboard Every work, mapped. Grab a marker, flip the board, tap a sticky."
+   }
+  ],
+  "scrollY": 3241,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 15,
+   "u": 0.25,
+   "calls": 296
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 2.59,
+   "name": "wb-face-a<wb-panel<whiteboard",
+   "at": [
+    -0.2,
+    0
+   ]
+  },
+  "dir": 1,
+  "target": 0.32,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0320.png"
+ },
+ {
+  "p": 0.34,
+  "station": "whiteboard",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   -0.813,
+   1.419,
+   -0.555
+  ],
+  "fov": 44,
+  "navOn": "whiteboard",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 84,
+   "y": 763,
+   "w": 221,
+   "h": 23,
+   "text": "click a sticky note · drag to draw"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [
+   {
+    "op": 0.2652,
+    "vis": "visible",
+    "x": 18,
+    "y": 627,
+    "w": 312,
+    "h": 83,
+    "text": "The whiteboard Every work, mapped. Grab a marker, flip the board, tap a sticky."
+   }
+  ],
+  "scrollY": 3444,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 13.6,
+   "u": 0.23,
+   "calls": 1505
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 2.43,
+   "name": "wb-face-a<wb-panel<whiteboard",
+   "at": [
+    0,
+    0
+   ]
+  },
+  "dir": 1,
+  "target": 0.34,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0340.png"
+ },
+ {
+  "p": 0.36,
+  "station": "whiteboard",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   -0.838,
+   1.412,
+   -0.67
+  ],
+  "fov": 44,
+  "navOn": "whiteboard",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 84,
+   "y": 763,
+   "w": 221,
+   "h": 23,
+   "text": "click a sticky note · drag to draw"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 3646,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 13.5,
+   "u": 0.17,
+   "calls": 1495
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 2.324,
+   "name": "wb-face-a<wb-panel<whiteboard",
+   "at": [
+    0.2,
+    0
+   ]
+  },
+  "dir": 1,
+  "target": 0.36,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0360.png"
+ },
+ {
+  "p": 0.38,
+  "station": "whiteboard",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   -0.81,
+   1.414,
+   -0.639
+  ],
+  "fov": 44,
+  "navOn": "whiteboard",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 84,
+   "y": 763,
+   "w": 221,
+   "h": 23,
+   "text": "click a sticky note · drag to draw"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 3849,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 13.8,
+   "u": 0.15,
+   "calls": 279
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 2.365,
+   "name": "wb-face-a<wb-panel<whiteboard",
+   "at": [
+    0,
+    0
+   ]
+  },
+  "dir": 1,
+  "target": 0.38,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0380.png"
+ },
+ {
+  "p": 0.4,
+  "station": "whiteboard",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   -0.809,
+   1.42,
+   -0.545
+  ],
+  "fov": 44,
+  "navOn": "whiteboard",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 84,
+   "y": 763,
+   "w": 221,
+   "h": 23,
+   "text": "click a sticky note · drag to draw"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 4051,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 13.7,
+   "u": 0.13,
+   "calls": 279
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 2.439,
+   "name": "wb-face-a<wb-panel<whiteboard",
+   "at": [
+    0,
+    0
+   ]
+  },
+  "dir": 1,
+  "target": 0.4,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0400.png"
+ },
+ {
+  "p": 0.42,
+  "station": "whiteboard",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   -0.812,
+   1.429,
+   -0.426
+  ],
+  "fov": 44.6,
+  "navOn": "whiteboard",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 84,
+   "y": 763,
+   "w": 221,
+   "h": 23,
+   "text": "click a sticky note · drag to draw"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 4254,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 13.6,
+   "u": 0.13,
+   "calls": 257
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 2.53,
+   "name": "wb-face-a<wb-panel<whiteboard",
+   "at": [
+    0.4,
+    0.2
+   ]
+  },
+  "dir": 1,
+  "target": 0.42,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0420.png"
+ },
+ {
+  "p": 0.44,
+  "station": "tv",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   -0.795,
+   1.482,
+   0.163
+  ],
+  "fov": 50.5,
+  "navOn": "tv",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 78,
+   "y": 763,
+   "w": 233,
+   "h": 23,
+   "text": "click the TV or use the arrow keys"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 4456,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 13.6,
+   "u": 0.14,
+   "calls": 233
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 2.097,
+   "name": "couch-arm<couch<furniture",
+   "at": [
+    -0.2,
+    -0.4
+   ]
+  },
+  "dir": 1,
+  "target": 0.44,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0440.png"
+ },
+ {
+  "p": 0.46,
+  "station": "tv",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   -1.135,
+   1.466,
+   0.796
+  ],
+  "fov": 54.6,
+  "navOn": "tv",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 78,
+   "y": 763,
+   "w": 233,
+   "h": 23,
+   "text": "click the TV or use the arrow keys"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [
+   {
+    "op": 0.5791,
+    "vis": "visible",
+    "x": 39,
+    "y": 679,
+    "w": 312,
+    "h": 83,
+    "text": "FortuiTV The office TV, rebuilt from the launcher up. Arrow keys or the remote."
+   }
+  ],
+  "scrollY": 4659,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 13.5,
+   "u": 0.14,
+   "calls": 212
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 1.739,
+   "name": "cat-reach<cat<couch-seat<couch-seats",
+   "at": [
+    -0.8,
+    -0.4
+   ]
+  },
+  "dir": 1,
+  "target": 0.46,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0460.png"
+ },
+ {
+  "p": 0.48,
+  "station": "tv",
+  "entered": true,
+  "tvOn": true,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   -2.1,
+   1.247,
+   0.535
+  ],
+  "fov": 40.4,
+  "navOn": "tv",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 78,
+   "y": 763,
+   "w": 233,
+   "h": 23,
+   "text": "click the TV or use the arrow keys"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [
+   {
+    "op": 1,
+    "vis": "visible",
+    "x": 39,
+    "y": 668,
+    "w": 312,
+    "h": 83,
+    "text": "FortuiTV The office TV, rebuilt from the launcher up. Arrow keys or the remote."
+   }
+  ],
+  "scrollY": 4861,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 28.6,
+   "u": 1.04,
+   "calls": 340
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": true,
+  "tvIntent": null,
+  "tvScreen": "home",
+  "led": true,
+  "near": {
+   "min": null,
+   "name": "",
+   "at": null
+  },
+  "dir": 1,
+  "target": 0.48,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0480.png"
+ },
+ {
+  "p": 0.5,
+  "station": "tv",
+  "entered": true,
+  "tvOn": true,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   -2.614,
+   1.125,
+   0.334
+  ],
+  "fov": 33.6,
+  "navOn": "tv",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 78,
+   "y": 763,
+   "w": 233,
+   "h": 23,
+   "text": "click the TV or use the arrow keys"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [
+   {
+    "op": 1,
+    "vis": "visible",
+    "x": 39,
+    "y": 668,
+    "w": 312,
+    "h": 83,
+    "text": "FortuiTV The office TV, rebuilt from the launcher up. Arrow keys or the remote."
+   }
+  ],
+  "scrollY": 5064,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 20.2,
+   "u": 0.71,
+   "calls": 324
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": true,
+  "tvIntent": null,
+  "tvScreen": "home",
+  "led": true,
+  "near": {
+   "min": null,
+   "name": "",
+   "at": null
+  },
+  "dir": 1,
+  "target": 0.5,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0500.png"
+ },
+ {
+  "p": 0.52,
+  "station": "tv",
+  "entered": true,
+  "tvOn": true,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   -2.72,
+   1.042,
+   0.3
+  ],
+  "fov": 33,
+  "navOn": "tv",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 78,
+   "y": 763,
+   "w": 233,
+   "h": 23,
+   "text": "click the TV or use the arrow keys"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [
+   {
+    "op": 0.7816,
+    "vis": "visible",
+    "x": 39,
+    "y": 663,
+    "w": 312,
+    "h": 83,
+    "text": "FortuiTV The office TV, rebuilt from the launcher up. Arrow keys or the remote."
+   }
+  ],
+  "scrollY": 5267,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 18.3,
+   "u": 0.58,
+   "calls": 1563
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": true,
+  "tvIntent": null,
+  "tvScreen": "home",
+  "led": true,
+  "near": {
+   "min": null,
+   "name": "",
+   "at": null
+  },
+  "dir": 1,
+  "target": 0.52,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0520.png"
+ },
+ {
+  "p": 0.54,
+  "station": "tv",
+  "entered": true,
+  "tvOn": true,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   -2.771,
+   0.862,
+   0.29
+  ],
+  "fov": 33,
+  "navOn": "tv",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 78,
+   "y": 763,
+   "w": 233,
+   "h": 23,
+   "text": "click the TV or use the arrow keys"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 5469,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 19.7,
+   "u": 0.59,
+   "calls": 344
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": true,
+  "tvIntent": null,
+  "tvScreen": "home",
+  "led": true,
+  "near": {
+   "min": null,
+   "name": "",
+   "at": null
+  },
+  "dir": 1,
+  "target": 0.54,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0540.png"
+ },
+ {
+  "p": 0.56,
+  "station": "tv",
+  "entered": true,
+  "tvOn": true,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   -2.846,
+   0.845,
+   0.293
+  ],
+  "fov": 33,
+  "navOn": "tv",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 78,
+   "y": 763,
+   "w": 233,
+   "h": 23,
+   "text": "click the TV or use the arrow keys"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 5672,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 21.2,
+   "u": 0.62,
+   "calls": 343
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": true,
+  "tvIntent": null,
+  "tvScreen": "home",
+  "led": true,
+  "near": {
+   "min": null,
+   "name": "",
+   "at": null
+  },
+  "dir": 1,
+  "target": 0.56,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0560.png"
+ },
+ {
+  "p": 0.58,
+  "station": "tv",
+  "entered": true,
+  "tvOn": true,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   -2.847,
+   0.845,
+   0.314
+  ],
+  "fov": 33,
+  "navOn": "tv",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 78,
+   "y": 763,
+   "w": 233,
+   "h": 23,
+   "text": "click the TV or use the arrow keys"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 5874,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 19.7,
+   "u": 0.55,
+   "calls": 332
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": true,
+  "tvIntent": null,
+  "tvScreen": "home",
+  "led": true,
+  "near": {
+   "min": null,
+   "name": "",
+   "at": null
+  },
+  "dir": 1,
+  "target": 0.58,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0580.png"
+ },
+ {
+  "p": 0.6,
+  "station": "tv",
+  "entered": true,
+  "tvOn": true,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   -2.772,
+   0.862,
+   0.313
+  ],
+  "fov": 33,
+  "navOn": "tv",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 78,
+   "y": 763,
+   "w": 233,
+   "h": 23,
+   "text": "click the TV or use the arrow keys"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 6077,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 19.6,
+   "u": 0.66,
+   "calls": 325
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": true,
+  "tvIntent": null,
+  "tvScreen": "home",
+  "led": true,
+  "near": {
+   "min": null,
+   "name": "",
+   "at": null
+  },
+  "dir": 1,
+  "target": 0.6,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0600.png"
+ },
+ {
+  "p": 0.62,
+  "station": "tv",
+  "entered": true,
+  "tvOn": true,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   -2.72,
+   0.873,
+   0.3
+  ],
+  "fov": 33,
+  "navOn": "tv",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 78,
+   "y": 763,
+   "w": 233,
+   "h": 23,
+   "text": "click the TV or use the arrow keys"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 6279,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 19.4,
+   "u": 0.56,
+   "calls": 332
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": true,
+  "tvIntent": null,
+  "tvScreen": "home",
+  "led": true,
+  "near": {
+   "min": null,
+   "name": "",
+   "at": null
+  },
+  "dir": 1,
+  "target": 0.62,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0620.png"
+ },
+ {
+  "p": 0.64,
+  "station": "tv",
+  "entered": true,
+  "tvOn": true,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   -2.577,
+   0.931,
+   0.257
+  ],
+  "fov": 33.7,
+  "navOn": "tv",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 78,
+   "y": 763,
+   "w": 233,
+   "h": 23,
+   "text": "click the TV or use the arrow keys"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 6482,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 17.6,
+   "u": 0.52,
+   "calls": 337
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": true,
+  "tvIntent": null,
+  "tvScreen": "home",
+  "led": true,
+  "near": {
+   "min": null,
+   "name": "",
+   "at": null
+  },
+  "dir": 1,
+  "target": 0.64,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0640.png"
+ },
+ {
+  "p": 0.66,
+  "station": "tv",
+  "entered": true,
+  "tvOn": true,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   -1.926,
+   1.169,
+   0.06
+  ],
+  "fov": 41.7,
+  "navOn": "tv",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 78,
+   "y": 763,
+   "w": 233,
+   "h": 23,
+   "text": "click the TV or use the arrow keys"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 6684,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 18.2,
+   "u": 0.52,
+   "calls": 1575
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": true,
+  "tvIntent": null,
+  "tvScreen": "home",
+  "led": true,
+  "near": {
+   "min": null,
+   "name": "",
+   "at": null
+  },
+  "dir": 1,
+  "target": 0.66,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0660.png"
+ },
+ {
+  "p": 0.68,
+  "station": "desk",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   -0.6,
+   1.55,
+   -0.35
+  ],
+  "fov": 54,
+  "navOn": "desk",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 50,
+   "y": 763,
+   "w": 289,
+   "h": 23,
+   "text": "click things on the desk · scroll to sit down"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 6887,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 20.3,
+   "u": 0.23,
+   "calls": 1987
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 2.434,
+   "name": "desk-top<desk",
+   "at": [
+    -0.8,
+    -0.4
+   ]
+  },
+  "dir": 1,
+  "target": 0.68,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0680.png"
+ },
+ {
+  "p": 0.7,
+  "station": "desk",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   0.713,
+   1.557,
+   -0.784
+  ],
+  "fov": 51.7,
+  "navOn": "desk",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 50,
+   "y": 763,
+   "w": 289,
+   "h": 23,
+   "text": "click things on the desk · scroll to sit down"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 7090,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 15.5,
+   "u": 0.14,
+   "calls": 1652
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 1.777,
+   "name": "lights",
+   "at": [
+    -1,
+    -0.6
+   ]
+  },
+  "dir": 1,
+  "target": 0.7,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0700.png"
+ },
+ {
+  "p": 0.72,
+  "station": "desk",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   1.359,
+   1.525,
+   -1.003
+  ],
+  "fov": 50.1,
+  "navOn": "desk",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 50,
+   "y": 763,
+   "w": 289,
+   "h": 23,
+   "text": "click things on the desk · scroll to sit down"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 7292,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 16.1,
+   "u": 0.16,
+   "calls": 1564
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 1.511,
+   "name": "desk-top<desk",
+   "at": [
+    -1,
+    -0.6
+   ]
+  },
+  "dir": 1,
+  "target": 0.72,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0720.png"
+ },
+ {
+  "p": 0.74,
+  "station": "desk",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   1.5,
+   1.52,
+   -1.05
+  ],
+  "fov": 50,
+  "navOn": "desk",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 50,
+   "y": 763,
+   "w": 289,
+   "h": 23,
+   "text": "click things on the desk · scroll to sit down"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [
+   {
+    "op": 0.5804,
+    "vis": "visible",
+    "x": 22,
+    "y": 654,
+    "w": 312,
+    "h": 83,
+    "text": "The desk Staple something. Say hi to the gnome. Then have a seat."
+   }
+  ],
+  "scrollY": 7495,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 16.2,
+   "u": 0.18,
+   "calls": 310
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 1.463,
+   "name": "desk-top<desk",
+   "at": [
+    -1,
+    -0.6
+   ]
+  },
+  "dir": 1,
+  "target": 0.74,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0740.png"
+ },
+ {
+  "p": 0.76,
+  "station": "desk",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   1.569,
+   1.528,
+   -1.058
+  ],
+  "fov": 50,
+  "navOn": "desk",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 50,
+   "y": 763,
+   "w": 289,
+   "h": 23,
+   "text": "click things on the desk · scroll to sit down"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [
+   {
+    "op": 1,
+    "vis": "visible",
+    "x": 22,
+    "y": 643,
+    "w": 312,
+    "h": 83,
+    "text": "The desk Staple something. Say hi to the gnome. Then have a seat."
+   }
+  ],
+  "scrollY": 7697,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 15.8,
+   "u": 0.15,
+   "calls": 293
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 1.473,
+   "name": "led-desk-hit<lights",
+   "at": [
+    -1,
+    -0.6
+   ]
+  },
+  "dir": 1,
+  "target": 0.76,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0760.png"
+ },
+ {
+  "p": 0.78,
+  "station": "desk",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   1.496,
+   1.545,
+   -1.005
+  ],
+  "fov": 50,
+  "navOn": "desk",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 50,
+   "y": 763,
+   "w": 289,
+   "h": 23,
+   "text": "click things on the desk · scroll to sit down"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [
+   {
+    "op": 1,
+    "vis": "visible",
+    "x": 22,
+    "y": 643,
+    "w": 312,
+    "h": 83,
+    "text": "The desk Staple something. Say hi to the gnome. Then have a seat."
+   }
+  ],
+  "scrollY": 7900,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 15.5,
+   "u": 0.14,
+   "calls": 1546
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 1.53,
+   "name": "led-desk-hit<lights",
+   "at": [
+    -1,
+    -0.6
+   ]
+  },
+  "dir": 1,
+  "target": 0.78,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0780.png"
+ },
+ {
+  "p": 0.8,
+  "station": "desk",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   1.5,
+   1.52,
+   -1.05
+  ],
+  "fov": 50,
+  "navOn": "desk",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 50,
+   "y": 763,
+   "w": 289,
+   "h": 23,
+   "text": "click things on the desk · scroll to sit down"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [
+   {
+    "op": 0.8765,
+    "vis": "visible",
+    "x": 22,
+    "y": 640,
+    "w": 312,
+    "h": 83,
+    "text": "The desk Staple something. Say hi to the gnome. Then have a seat."
+   }
+  ],
+  "scrollY": 8102,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 15.1,
+   "u": 0.13,
+   "calls": 310
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 1.463,
+   "name": "desk-top<desk",
+   "at": [
+    -1,
+    -0.6
+   ]
+  },
+  "dir": 1,
+  "target": 0.8,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0800.png"
+ },
+ {
+  "p": 0.82,
+  "station": "desk",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   1.603,
+   1.437,
+   -1.223
+  ],
+  "fov": 49.1,
+  "navOn": "desk",
+  "hint": {
+   "op": 0.95,
+   "vis": "visible",
+   "x": 50,
+   "y": 763,
+   "w": 289,
+   "h": 23,
+   "text": "click things on the desk · scroll to sit down"
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 8305,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 16.2,
+   "u": 0.18,
+   "calls": 1474
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 1.269,
+   "name": "lights",
+   "at": [
+    -0.2,
+    -0.8
+   ]
+  },
+  "dir": 1,
+  "target": 0.82,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0820.png"
+ },
+ {
+  "p": 0.84,
+  "station": "computer",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   1.846,
+   1.243,
+   -1.63
+  ],
+  "fov": 46.3,
+  "navOn": "computer",
+  "hint": {
+   "op": 0,
+   "vis": "visible",
+   "x": 195,
+   "y": 794,
+   "w": 0,
+   "h": 0,
+   "text": ""
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 8508,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 15,
+   "u": 0.14,
+   "calls": 228
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 0.855,
+   "name": "desk-top<desk",
+   "at": [
+    0,
+    -1
+   ]
+  },
+  "dir": 1,
+  "target": 0.84,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0840.png"
+ },
+ {
+  "p": 0.86,
+  "station": "computer",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   1.906,
+   1.195,
+   -1.73
+  ],
+  "fov": 46,
+  "navOn": "computer",
+  "hint": {
+   "op": 0,
+   "vis": "visible",
+   "x": 195,
+   "y": 794,
+   "w": 0,
+   "h": 0,
+   "text": ""
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 8710,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 14.1,
+   "u": 0.12,
+   "calls": 219
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 0.782,
+   "name": "keyboard<desk",
+   "at": [
+    0,
+    -1
+   ]
+  },
+  "dir": 1,
+  "target": 0.86,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0860.png"
+ },
+ {
+  "p": 0.88,
+  "station": "computer",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   1.928,
+   1.19,
+   -1.718
+  ],
+  "fov": 46,
+  "navOn": "computer",
+  "hint": {
+   "op": 0,
+   "vis": "visible",
+   "x": 195,
+   "y": 794,
+   "w": 0,
+   "h": 0,
+   "text": ""
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [
+   {
+    "op": 1,
+    "vis": "visible",
+    "x": 39,
+    "y": 84,
+    "w": 312,
+    "h": 61,
+    "text": "It still boots. Keep scrolling to lean in."
+   }
+  ],
+  "scrollY": 8913,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 13.5,
+   "u": 0.15,
+   "calls": 1446
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 0.74,
+   "name": "lights",
+   "at": [
+    0.4,
+    -1
+   ]
+  },
+  "dir": 1,
+  "target": 0.88,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0880.png"
+ },
+ {
+  "p": 0.9,
+  "station": "computer",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   1.9,
+   1.203,
+   -1.71
+  ],
+  "fov": 46,
+  "navOn": "computer",
+  "hint": {
+   "op": 0,
+   "vis": "visible",
+   "x": 195,
+   "y": 794,
+   "w": 0,
+   "h": 0,
+   "text": ""
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [
+   {
+    "op": 0.9846,
+    "vis": "visible",
+    "x": 39,
+    "y": 84,
+    "w": 312,
+    "h": 61,
+    "text": "It still boots. Keep scrolling to lean in."
+   }
+  ],
+  "scrollY": 9115,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 13.7,
+   "u": 0.13,
+   "calls": 225
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 0.756,
+   "name": "lights",
+   "at": [
+    0,
+    -1
+   ]
+  },
+  "dir": 1,
+  "target": 0.9,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0900.png"
+ },
+ {
+  "p": 0.92,
+  "station": "computer",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   1.9,
+   1.187,
+   -1.77
+  ],
+  "fov": 45.6,
+  "navOn": "computer",
+  "hint": {
+   "op": 0,
+   "vis": "visible",
+   "x": 195,
+   "y": 794,
+   "w": 0,
+   "h": 0,
+   "text": ""
+  },
+  "cue": {
+   "op": 0.85,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 9318,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 13,
+   "u": 0.15,
+   "calls": 1444
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 0.755,
+   "name": "keyboard<desk",
+   "at": [
+    0,
+    -1
+   ]
+  },
+  "dir": 1,
+  "target": 0.92,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0920.png"
+ },
+ {
+  "p": 0.94,
+  "station": "computer",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   1.9,
+   1.125,
+   -2.01
+  ],
+  "fov": 41.9,
+  "navOn": "computer",
+  "hint": {
+   "op": 0,
+   "vis": "visible",
+   "x": 195,
+   "y": 794,
+   "w": 0,
+   "h": 0,
+   "text": ""
+  },
+  "cue": {
+   "op": 0,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 9520,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 13.8,
+   "u": 0.16,
+   "calls": 1419
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 0.675,
+   "name": "crt-screen<monitor<desk",
+   "at": [
+    0,
+    0.2
+   ]
+  },
+  "dir": 1,
+  "target": 0.94,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0940.png"
+ },
+ {
+  "p": 0.96,
+  "station": "computer",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   1.9,
+   1.086,
+   -2.16
+  ],
+  "fov": 40,
+  "navOn": "computer",
+  "hint": {
+   "op": 0,
+   "vis": "visible",
+   "x": 195,
+   "y": 794,
+   "w": 0,
+   "h": 0,
+   "text": ""
+  },
+  "cue": {
+   "op": 0,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 9723,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 12.8,
+   "u": 0.18,
+   "calls": 1398
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 0.525,
+   "name": "crt-screen<monitor<desk",
+   "at": [
+    0,
+    0
+   ]
+  },
+  "dir": 1,
+  "target": 0.96,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0960.png"
+ },
+ {
+  "p": 0.98,
+  "station": "computer",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   1.9,
+   1.07,
+   -2.222
+  ],
+  "fov": 40,
+  "navOn": "computer",
+  "hint": {
+   "op": 0,
+   "vis": "visible",
+   "x": 195,
+   "y": 794,
+   "w": 0,
+   "h": 0,
+   "text": ""
+  },
+  "cue": {
+   "op": 0,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 9925,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 12.4,
+   "u": 0.14,
+   "calls": 1366
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 0.463,
+   "name": "crt-screen<monitor<desk",
+   "at": [
+    0,
+    -0.2
+   ]
+  },
+  "dir": 1,
+  "target": 0.98,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-0980.png"
+ },
+ {
+  "p": 1,
+  "station": "computer",
+  "entered": true,
+  "tvOn": false,
+  "pcOn": false,
+  "quality": "high",
+  "cam": [
+   1.9,
+   1.085,
+   -2.165
+  ],
+  "fov": 40,
+  "navOn": "computer",
+  "hint": {
+   "op": 0,
+   "vis": "visible",
+   "x": 195,
+   "y": 794,
+   "w": 0,
+   "h": 0,
+   "text": ""
+  },
+  "cue": {
+   "op": 0,
+   "vis": "visible",
+   "x": 166,
+   "y": 779,
+   "w": 58,
+   "h": 47,
+   "text": "scroll"
+  },
+  "caps": [],
+  "scrollY": 10128,
+  "hash": "",
+  "osActive": false,
+  "docW": 390,
+  "innerW": 390,
+  "perf": {
+   "f": 12.8,
+   "u": 0.14,
+   "calls": 1395
+  },
+  "door": 1.75,
+  "arm": false,
+  "shades": 1,
+  "tv": false,
+  "tvIntent": null,
+  "tvScreen": "",
+  "led": true,
+  "near": {
+   "min": 0.52,
+   "name": "crt-screen<monitor<desk",
+   "at": [
+    0,
+    0
+   ]
+  },
+  "dir": 1,
+  "target": 1,
+  "file": "C:\\Users\\ChadKeith\\Chad-Maxing\\devtools\\shots\\journey-frames\\m390-f-1000.png"
+ }
+]

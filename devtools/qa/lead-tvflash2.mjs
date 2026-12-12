@@ -1,0 +1,14 @@
+import { open } from './shell-lib.mjs';
+const s = await open('?go&noos&p=0.57');
+await s.tod(23); await s.ev(`__office.bus.emit('lights:main', false)`); await s.sleep(3000);
+const clip = { x: 150, y: 80, width: 960, height: 660 };
+const st = () => s.ev(`(() => { const L = __office.room.lights, tv = __office.room.tv; return JSON.stringify({ hemi: +__office.engine.lights.hemi.intensity.toFixed(3), fill: +__office.engine.lights.fill.intensity.toFixed(3), sun: +__office.engine.lights.sun.intensity.toFixed(3), tvKeys: Object.keys(tv || {}).slice(0, 40), exposure: __office.engine.renderer.toneMappingExposure, hover: __office.engine.passes?.outline?.selectedObjects?.length }); })()`);
+console.log('before', await st());
+await s.shot('lead-tvf-0', clip);
+await s.page.mouse.move(815, 695, { steps: 5 }); await s.sleep(300);
+console.log('hovering', await st());
+await s.shot('lead-tvf-1hover', clip);
+await s.page.mouse.down(); await s.page.mouse.up();
+await s.sleep(250); console.log('click+250', await st()); await s.shot('lead-tvf-2', clip);
+await s.sleep(800); console.log('click+1050', await st()); await s.shot('lead-tvf-3', clip);
+await s.close();

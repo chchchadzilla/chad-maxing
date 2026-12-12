@@ -1,0 +1,20 @@
+// Which state moves when the wall around the TV brightens? Logs light + strip + TV state at each step.
+import { open, sampler } from './shell-lib.mjs';
+const s = await open('?go&noos&p=0.57');
+const sm = await sampler(s);
+await s.tod(23); await s.ev(`__office.bus.emit('lights:main', false)`); await s.sleep(3000);
+const reg = [176, 107, 906, 552];
+const st = () => s.ev(`(() => { const o = __office, L = o.room.lights, tv = o.room.tv; const lamps = []; o.scene.traverse((n) => { if (n.isLight) lamps.push((n.name || n.type) + ':' + n.intensity.toFixed(2)); }); return JSON.stringify({ lean: +(tv.state?.lean ?? 0).toFixed?.(3), tvState: tv.state && Object.fromEntries(Object.entries(tv.state).filter(([k, v]) => typeof v !== 'object').slice(0, 12)), cam: o.engine.camera.position.toArray().map((v) => +v.toFixed(3)), lamps: lamps.join(' ') }); })()`);
+const samp = async (ms) => { await sm.start(reg); await s.sleep(ms); const o = await sm.stop(); return [o[0][0], o[o.length - 1][0], Math.max(...o.map((f) => f[1]))]; };
+console.log('idle   ', JSON.stringify(await samp(400)), await st());
+await s.page.mouse.move(100, 500, { steps: 5 });
+console.log('wall hv', JSON.stringify(await samp(900)), await st());
+await s.page.mouse.move(815, 695, { steps: 5 });
+console.log('frame hv', JSON.stringify(await samp(900)), await st());
+await s.page.mouse.down(); await s.page.mouse.up();
+console.log('frame ck', JSON.stringify(await samp(900)), await st());
+console.log('  +0.9s ', JSON.stringify(await samp(900)), await st());
+console.log('  +1.8s ', JSON.stringify(await samp(1500)), await st());
+await s.page.mouse.move(100, 500, { steps: 5 });
+console.log('away    ', JSON.stringify(await samp(2500)), await st());
+await s.close();

@@ -1,0 +1,63 @@
+SHEETS C:\Users\ChadKeith\Chad-Maxing\devtools\shots\journey-m390-fwd-00.jpg
+C:\Users\ChadKeith\Chad-Maxing\devtools\shots\journey-m390-fwd-01.jpg
+C:\Users\ChadKeith\Chad-Maxing\devtools\shots\journey-m390-fwd-02.jpg
+C:\Users\ChadKeith\Chad-Maxing\devtools\shots\journey-m390-fwd-03.jpg
+C:\Users\ChadKeith\Chad-Maxing\devtools\shots\journey-m390-fwd-04.jpg
+C:\Users\ChadKeith\Chad-Maxing\devtools\shots\journey-m390-fwd-05.jpg
+C:\Users\ChadKeith\Chad-Maxing\devtools\shots\journey-m390-fwd-06.jpg
+C:\Users\ChadKeith\Chad-Maxing\devtools\shots\journey-m390-fwd-07.jpg
+C:\Users\ChadKeith\Chad-Maxing\devtools\shots\journey-m390-fwd-08.jpg
+ROW p=0.00 got=0 st=door nav=door near=2.881(sconce<hall<shell@0.4,0.2) caps=[Fortuity · Office of t op1.00 0,0 390x844] hint=- cue=0.85 docW=390/390 perf=20.2ms q=high
+ROW p=0.02 got=0.02 st=door nav=door near=2.975(sconce<hall<shell@0.6,0.2) caps=[Fortuity · Office of t op1.00 0,0 390x844] hint=- cue=0.85 docW=390/390 perf=21.6ms q=high
+ROW p=0.04 got=0.04 st=door nav=door near=2.873(sconce<hall<shell@0.4,0.2) caps=[Fortuity · Office of t op1.00 0,0 390x844] hint=- cue=0.85 docW=390/390 perf=22.3ms q=high
+ROW p=0.06 got=0.06 st=door nav=door near=2.616(sconce<hall<shell@0.6,0.2) caps= hint=- cue=0.85 docW=390/390 perf=22.5ms q=high
+ROW p=0.08 got=0.08 st=door nav=door near=1.66(sconce<hall<shell@0.6,0.4) caps= hint=- cue=0.85 docW=390/390 perf=22.8ms q=high
+ROW p=0.10 got=0.1 st=door nav=door near=0.859(sconce<hall<shell@1,-0.2) caps= hint=- cue=0.85 docW=390/390 perf=21ms q=high
+ROW p=0.12 got=0.12 st=door nav=door near=0.856(door<door-pivot<shell@-1,0.2) caps= hint=- cue=0.85 docW=390/390 perf=20.6ms q=high
+ROW p=0.14 got=0.14 st=room nav=room near=2.959(rug<furniture@0,-1) caps= hint="drag to look around · click anything" 75,763 241x23 cue=0.85 docW=390/390 perf=18.8ms q=high
+ROW p=0.16 got=0.16 st=room nav=room near=Infinity(@null) caps= hint="drag to look around · click anything" 75,763 241x23 cue=0.85 docW=390/390 perf=17.8ms q=high
+ROW p=0.18 got=0.18 st=room nav=room near=2.902(rug<furniture@0,-1) caps= hint="drag to look around · click anything" 75,763 241x23 cue=0.85 docW=390/390 perf=19ms q=high
+ROW p=0.20 got=0.2 st=room nav=room near=2.802(rug<furniture@0,-1) caps= hint="drag to look around · click anything" 75,763 241x23 cue=0.85 docW=390/390 perf=17.2ms q=high
+ROW p=0.22 got=0.22 st=room nav=room near=2.795(rug<furniture@0,-1) caps=[Touch everything. Shad op1.00 22,643 312x83] hint="drag to look around · click anything" 75,763 241x23 cue=0.85 docW=390/390 perf=16.8ms q=high
+ROW p=0.24 got=0.24 st=room nav=room near=2.803(rug<furniture@0,-1) caps=[Touch everything. Shad op1.00 22,643 312x83] hint="drag to look around · click anything" 75,763 241x23 cue=0.85 docW=390/390 perf=16.5ms q=high
+ROW p=0.26 got=0.26 st=room nav=room near=2.795(rug<furniture@0,-1) caps=[Touch everything. Shad op0.98 22,643 312x83] hint="drag to look around · click anything" 75,763 241x23 cue=0.85 docW=390/390 perf=16.6ms q=high
+ROW p=0.28 got=0.28 st=room nav=room near=2.837(rug<furniture@0,-1) caps= hint="drag to look around · click anything" 75,763 241x23 cue=0.85 docW=390/390 perf=15.1ms q=high
+ROW p=0.30 got=0.3 st=whiteboard nav=whiteboard near=Infinity(@null) caps=[The whiteboard Every w op0.98 18,643 312x83] hint="click a sticky note · drag to draw" 84,763 221x23 cue=0.85 docW=390/390 perf=15.8ms q=high
+ROW p=0.32 got=0.32 st=whiteboard nav=whiteboard near=2.59(wb-face-a<wb-panel<whiteboard@-0.2,0) caps=[The whiteboard Every w op1.00 18,643 312x83] hint="click a sticky note · drag to draw" 84,763 221x23 cue=0.85 docW=390/390 perf=15ms q=high
+ROW p=0.34 got=0.34 st=whiteboard nav=whiteboard near=2.43(wb-face-a<wb-panel<whiteboard@0,0) caps=[The whiteboard Every w op0.27 18,627 312x83] hint="click a sticky note · drag to draw" 84,763 221x23 cue=0.85 docW=390/390 perf=13.6ms q=high
+ROW p=0.36 got=0.36 st=whiteboard nav=whiteboard near=2.324(wb-face-a<wb-panel<whiteboard@0.2,0) caps= hint="click a sticky note · drag to draw" 84,763 221x23 cue=0.85 docW=390/390 perf=13.5ms q=high
+ROW p=0.38 got=0.38 st=whiteboard nav=whiteboard near=2.365(wb-face-a<wb-panel<whiteboard@0,0) caps= hint="click a sticky note · drag to draw" 84,763 221x23 cue=0.85 docW=390/390 perf=13.8ms q=high
+ROW p=0.40 got=0.4 st=whiteboard nav=whiteboard near=2.439(wb-face-a<wb-panel<whiteboard@0,0) caps= hint="click a sticky note · drag to draw" 84,763 221x23 cue=0.85 docW=390/390 perf=13.7ms q=high
+ROW p=0.42 got=0.42 st=whiteboard nav=whiteboard near=2.53(wb-face-a<wb-panel<whiteboard@0.4,0.2) caps= hint="click a sticky note · drag to draw" 84,763 221x23 cue=0.85 docW=390/390 perf=13.6ms q=high
+ROW p=0.44 got=0.44 st=tv nav=tv near=2.097(couch-arm<couch<furniture@-0.2,-0.4) caps= hint="click the TV or use the arrow keys" 78,763 233x23 cue=0.85 docW=390/390 perf=13.6ms q=high
+ROW p=0.46 got=0.46 st=tv nav=tv near=1.739(cat-reach<cat<couch-seat<couch-seats@-0.8,-0.4) caps=[FortuiTV The office TV op0.58 39,679 312x83] hint="click the TV or use the arrow keys" 78,763 233x23 cue=0.85 docW=390/390 perf=13.5ms q=high
+ROW p=0.48 got=0.48 st=tv nav=tv near=Infinity(@null) caps=[FortuiTV The office TV op1.00 39,668 312x83] hint="click the TV or use the arrow keys" 78,763 233x23 cue=0.85 docW=390/390 perf=28.6ms q=high
+ROW p=0.50 got=0.5 st=tv nav=tv near=Infinity(@null) caps=[FortuiTV The office TV op1.00 39,668 312x83] hint="click the TV or use the arrow keys" 78,763 233x23 cue=0.85 docW=390/390 perf=20.2ms q=high
+ROW p=0.52 got=0.52 st=tv nav=tv near=Infinity(@null) caps=[FortuiTV The office TV op0.78 39,663 312x83] hint="click the TV or use the arrow keys" 78,763 233x23 cue=0.85 docW=390/390 perf=18.3ms q=high
+ROW p=0.54 got=0.54 st=tv nav=tv near=Infinity(@null) caps= hint="click the TV or use the arrow keys" 78,763 233x23 cue=0.85 docW=390/390 perf=19.7ms q=high
+ROW p=0.56 got=0.56 st=tv nav=tv near=Infinity(@null) caps= hint="click the TV or use the arrow keys" 78,763 233x23 cue=0.85 docW=390/390 perf=21.2ms q=high
+ROW p=0.58 got=0.58 st=tv nav=tv near=Infinity(@null) caps= hint="click the TV or use the arrow keys" 78,763 233x23 cue=0.85 docW=390/390 perf=19.7ms q=high
+ROW p=0.60 got=0.6 st=tv nav=tv near=Infinity(@null) caps= hint="click the TV or use the arrow keys" 78,763 233x23 cue=0.85 docW=390/390 perf=19.6ms q=high
+ROW p=0.62 got=0.62 st=tv nav=tv near=Infinity(@null) caps= hint="click the TV or use the arrow keys" 78,763 233x23 cue=0.85 docW=390/390 perf=19.4ms q=high
+ROW p=0.64 got=0.64 st=tv nav=tv near=Infinity(@null) caps= hint="click the TV or use the arrow keys" 78,763 233x23 cue=0.85 docW=390/390 perf=17.6ms q=high
+ROW p=0.66 got=0.66 st=tv nav=tv near=Infinity(@null) caps= hint="click the TV or use the arrow keys" 78,763 233x23 cue=0.85 docW=390/390 perf=18.2ms q=high
+ROW p=0.68 got=0.68 st=desk nav=desk near=2.434(desk-top<desk@-0.8,-0.4) caps= hint="click things on the desk · scroll to sit down" 50,763 289x23 cue=0.85 docW=390/390 perf=20.3ms q=high
+ROW p=0.70 got=0.7 st=desk nav=desk near=1.777(lights@-1,-0.6) caps= hint="click things on the desk · scroll to sit down" 50,763 289x23 cue=0.85 docW=390/390 perf=15.5ms q=high
+ROW p=0.72 got=0.72 st=desk nav=desk near=1.511(desk-top<desk@-1,-0.6) caps= hint="click things on the desk · scroll to sit down" 50,763 289x23 cue=0.85 docW=390/390 perf=16.1ms q=high
+ROW p=0.74 got=0.74 st=desk nav=desk near=1.463(desk-top<desk@-1,-0.6) caps=[The desk Staple someth op0.58 22,654 312x83] hint="click things on the desk · scroll to sit down" 50,763 289x23 cue=0.85 docW=390/390 perf=16.2ms q=high
+ROW p=0.76 got=0.76 st=desk nav=desk near=1.473(led-desk-hit<lights@-1,-0.6) caps=[The desk Staple someth op1.00 22,643 312x83] hint="click things on the desk · scroll to sit down" 50,763 289x23 cue=0.85 docW=390/390 perf=15.8ms q=high
+ROW p=0.78 got=0.78 st=desk nav=desk near=1.53(led-desk-hit<lights@-1,-0.6) caps=[The desk Staple someth op1.00 22,643 312x83] hint="click things on the desk · scroll to sit down" 50,763 289x23 cue=0.85 docW=390/390 perf=15.5ms q=high
+ROW p=0.80 got=0.8 st=desk nav=desk near=1.463(desk-top<desk@-1,-0.6) caps=[The desk Staple someth op0.88 22,640 312x83] hint="click things on the desk · scroll to sit down" 50,763 289x23 cue=0.85 docW=390/390 perf=15.1ms q=high
+ROW p=0.82 got=0.82 st=desk nav=desk near=1.269(lights@-0.2,-0.8) caps= hint="click things on the desk · scroll to sit down" 50,763 289x23 cue=0.85 docW=390/390 perf=16.2ms q=high
+ROW p=0.84 got=0.84 st=computer nav=computer near=0.855(desk-top<desk@0,-1) caps= hint=- cue=0.85 docW=390/390 perf=15ms q=high
+ROW p=0.86 got=0.86 st=computer nav=computer near=0.782(keyboard<desk@0,-1) caps= hint=- cue=0.85 docW=390/390 perf=14.1ms q=high
+ROW p=0.88 got=0.88 st=computer nav=computer near=0.74(lights@0.4,-1) caps=[It still boots. Keep s op1.00 39,84 312x61] hint=- cue=0.85 docW=390/390 perf=13.5ms q=high
+ROW p=0.90 got=0.9 st=computer nav=computer near=0.756(lights@0,-1) caps=[It still boots. Keep s op0.98 39,84 312x61] hint=- cue=0.85 docW=390/390 perf=13.7ms q=high
+ROW p=0.92 got=0.92 st=computer nav=computer near=0.755(keyboard<desk@0,-1) caps= hint=- cue=0.85 docW=390/390 perf=13ms q=high
+ROW p=0.94 got=0.94 st=computer nav=computer near=0.675(crt-screen<monitor<desk@0,0.2) caps= hint=- cue=0 docW=390/390 perf=13.8ms q=high
+ROW p=0.96 got=0.96 st=computer nav=computer near=0.525(crt-screen<monitor<desk@0,0) caps= hint=- cue=0 docW=390/390 perf=12.8ms q=high
+ROW p=0.98 got=0.98 st=computer nav=computer near=0.463(crt-screen<monitor<desk@0,-0.2) caps= hint=- cue=0 docW=390/390 perf=12.4ms q=high
+ROW p=1.00 got=1 st=computer nav=computer near=0.52(crt-screen<monitor<desk@0,0) caps= hint=- cue=0 docW=390/390 perf=12.8ms q=high
+CONSOLE [
+ "1x REQFAIL[m390]|http://127.0.0.1:4319/assets/video/tuity-film.mp4 net::ERR_ABORTED"
+]

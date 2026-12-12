@@ -1,0 +1,8 @@
+# Cloudflare Pages response headers. File names are not hashed, so nothing is cached forever.
+/vendor/*
+  Cache-Control: public, max-age=2592000
+/assets/*
+  Cache-Control: public, max-age=604800
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

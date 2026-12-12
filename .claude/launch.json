@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "office-site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["devtools/serve.mjs", "4319"],
+      "port": 4319
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+== empty {"mem":{"geo":1,"tex":17},"sceneCasters":0}
+  p=0 {"update":[0.02,0.04],"render":[0.54,0.7],"frame":[5.6,5.6],"calls":[15,15],"tris":[15,15]}
+  p=0.235 {"update":[0.04,0.06],"render":[0.55,0.71],"frame":[5.6,5.6],"calls":[15,15],"tris":[15,15]}
+  p=0.57 {"update":[0.02,0.06],"render":[0.49,0.87],"frame":[5.6,5.6],"calls":[15,15],"tris":[15,15]}
+  p=0.77 {"update":[0.02,0.05],"render":[0.47,0.59],"frame":[5.6,5.6],"calls":[15,15],"tris":[15,15]}
+== mine {"shell":{"meshes":180,"cast":94,"recv":142,"tris":39818},"windows":{"meshes":325,"cast":276,"recv":285,"tris":37604},"lights":{"meshes":83,"cast":28,"recv":39,"tris":20814},"arm":15,"mem":{"geo":403,"tex":54},"sceneCasters":398}
+  p=0 {"update":[0.12,0.19],"render":[12.07,13.77],"frame":[13.2,14.8],"calls":[1120,1518],"tris":[185123,240779]}
+  p=0.235 {"update":[0.13,0.25],"render":[8.35,8.9],"frame":[9.3,10.5],"calls":[703,1103],"tris":[97053,152713]}
+  p=0.57 {"update":[0.08,0.16],"render":[4.37,5.39],"frame":[5.8,6.6],"calls":[128,526],"tris":[28631,84287]}
+  p=0.77 {"update":[0.07,0.1],"render":[5.91,6.94],"frame":[7,8.1],"calls":[328,726],"tris":[43101,98757]}
+== full {"shell":{"meshes":180,"cast":94,"recv":142,"tris":39818},"windows":{"meshes":325,"cast":276,"recv":285,"tris":37604},"lights":{"meshes":83,"cast":28,"recv":39,"tris":20814},"arm":15,"mem":{"geo":1198,"tex":142},"sceneCasters":1063}
+  p=0 {"update":[0.2,0.27],"render":[35.12,38.45],"frame":[36,38.1],"calls":[2716,3942],"tris":[636879,933851]}
+  p=0.235 {"update":[0.19,0.35],"render":[23.48,25.04],"frame":[24.6,26.4],"calls":[1629,2859],"tris":[373695,670655]}
+  p=0.57 {"update":[0.65,1],"render":[13.7,16.48],"frame":[17.9,27.2],"calls":[316,1551],"tris":[93133,392069]}
+  p=0.77 {"update":[0.15,0.19],"render":[16.54,18.58],"frame":[17.6,20],"calls":[846,2070],"tris":[183641,480589]}

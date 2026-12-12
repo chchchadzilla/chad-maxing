@@ -1,0 +1,549 @@
+{
+ "build": {
+  "launched": [
+   null
+  ],
+  "results": [
+   {
+    "key": "v2:ab429e01d4e59e58d86d5fdd6b469c114c8972dc5916681f2a02b5bb77da4e3a",
+    "result": {
+     "files": [
+      "site/src/room/desk.js (modified; the file already existed from an earlier run of this task and was refined here, about 1720 lines)",
+      "devtools/shots/desk-r2-*.png … desk-r7-*.png (review screenshots; final set is desk-r7-*)"
+     ],
+     "api": "ctx.room.desk = {\n  group: THREE.Group,\n  crtScreen: THREE.Mesh  // PlaneGeometry(0.40, 0.30) at world (1.9, 1.085, -2.685), unrotated; confirmed by eval\n  ignite(), extinguish(), pokeBox(), useExtinguisher(),\n  burning (getter: boolean), fireState (getter: 'idle' | 'burning' | 'out'),\n  pressPower(), thumpTower(), toggleTray(open?), toggleFloppy(in?),\n  pressKeys(n?), clickMouse(), stepVolume(), flutterNote(id),\n  toggleDrawer(id, open?),\n  gnomeWave(), gnomeClick(),\n  staple(), rifflePapers(), stapled (getter: count),\n  spinChair(dir?), setLamp(on), lampOn (getter), sip(), rattlePens(),\n  _spray  // internal\n}\nBus: listens to 'os:state' and 'volume'; emits 'pc:power-button' and 'desk:fire'.",
+     "interactives": [
+      "monitor - calls scroll.goTo('computer') when body lacks os-active",
+      "note-timmy - '10/11/09 Find Timmy' sticky (top left): flutter + paper sound",
+      "note-shannon - '10/10/09 Tell Shannon she took your kid' sticky (top right): flutter + paper sound",
+      "note-couldnt - '10/13/09 Couldn't find him' sticky (lower left): flutter + paper sound",
+      "keyboard - burst of instanced keycaps depress with key sfx",
+      "mouse - button click, mouse and curly cable wiggle",
+      "tower - thump/rattle the case",
+      "pc-power - presses the button and emits bus 'pc:power-button' (runs a local stand-in boot only when ctx.os is absent, i.e. ?noos)",
+      "cd-tray - tray slides out/in with the CHAD_95 disc",
+      "floppy - floppy pops in/out of the slot",
+      "speaker - click steps volume, drag turns the knob; calls audio.setVolume, knob follows bus 'volume', cone thumps",
+      "gnome - waves + dry one-liner toast about a real work; every third click opens ui.showProject for that work",
+      "stapler - presses with staple sfx; top two sheets become a stapled pair that slides to the done pile; count + milestone toasts; refills when empty",
+      "papers - riffles the loose stack",
+      "stapled-pile - opens ui.showProject for the top stapled work",
+      "chair - spins with a squeak and coasts to a stop",
+      "desk-lamp - toggles the lamp (spot light + shade glow)",
+      "mug - sip animation + sfx",
+      "pen-cup - pens rattle",
+      "drawer-top - pedestal top drawer slides open/closed",
+      "drawer-files - file drawer slides open/closed",
+      "file-folders - enabled only while the file drawer is open; opens ui.showIndex()",
+      "firebox - PROD box; while burning toasts 'It is a feature.', otherwise pokes the box",
+      "extinguisher - sprays white puffs with spray sfx; fire dies to a wisp of smoke over the charred box"
+     ],
+     "verified": [
+      "node --check site/src/room/desk.js passes (last run after the final edit); no console.* / TODO / debugger in the file",
+      "Zero ERR lines across the final r7 runs (rail, close, state, alone, api). The only ERR seen all session was my own malformed --eval expression early on, not site code",
+      "CRT contract by eval: crtScreen position 1.9/1.085/-2.685, geometry 0.4 x 0.3, rotation 0/0, world position identical",
+      "Rail poses looked at: devtools/shots/desk-r7-station.png (p=0.77), desk-r7-seated.png (p=0.88), desk-r7-final.png (p=0.99: quad nearly fills the view, bezel visible, nothing in front, notes clear of the quad), desk-r7-wide.png (cam 0.4,1.6,-0.6,2.2,0.9,-2.8,50)",
+      "Close-ups looked at: desk-r7-gnome.png, desk-r7-stapler.png (stapled pair with doodle on done pile + milestone toast), desk-r7-tower.png (CD tray out with disc), desk-r7-fire.png, desk-r6-spray.png, desk-r6-charred.png (charred box under foam), desk-r6-keys.png, desk-r5-chair.png",
+      "OS screen states looked at: post (desk-r4-post.png), splash (desk-r6-fire-seated.png), desktop (desk-r4-desktop.png, desk-r5-clicks.png), safe (desk-r7-safe.png, orange text on black), off (desk-r7-seated.png). shuttingdown was emitted without error but not screenshotted",
+      "Fire: first 'splash' ignites it and toasts 'This is fine.' (desk-r6-fire-station.png); flame tips enter the right edge of the seated frame (desk-r6-fire-seated.png); clicking the burning box and then the extinguisher took fireState to 'out'",
+      "All 24 desk ids clicked through __interact.click in one run, every call returned true, no ERR (desk-r5-clicks.png). Speaker drag via onDown/onDrag/onUp changed volume 1 -> 0.64 and was restored. Nine stapler clicks gave stapled=8 with a refill. Third gnome click opened the project modal. stapled-pile opened the project modal",
+      "pc-power under ?noos: state.pcOn went true after the first press and false after the second",
+      "Scroll beat: scrolling from p=0.70 to 0.75 fired gnomeWave exactly once (desk-r7-wave.png)",
+      "?mods=desk alone loads with 24 interactives and no ERR (desk-r7-alone.png)",
+      "With all room modules loaded: desk-r6-all-station-fire.png and desk-r6-all-seated-fire.png look right against the real walls and window"
+     ],
+     "unfinished": [
+      "Flames are inked layer-0 geometry, not routed through T.noOutline as the brief said. Embers, smoke and spray puffs still go through noOutline. Reason is in coreGaps",
+      "Frame cost was not measured. The headless renderer is not representative, so the under-2 ms budget is unconfirmed; the update loop was written with no per-frame allocations",
+      "Sound was not listened to. Every sfx call path ran without error, but powerup/powerdown, hdd flicker, crackle loop and the rest are unheard",
+      "Drive LED flicker during post/splash was not specifically looked at in a screenshot",
+      "Fire is only partly visible from the seated pose (tongue tips at the right edge); the box itself is out of frame at p=0.88 by layout",
+      "From the close fire and extinguisher angles the cream east wall and north window blow out to white under bloom (desk-r7-fire.png, desk-r6-spray.png). That glare is the shell's surfaces, not desk geometry, so I left it",
+      "Storyboard panels 1-4 and site/assets/img/fortuity-office.jpg were not viewed; only panels 5 and 6 were compared",
+      "pc-power was only tested against the local stand-in boot (?noos); not tested against the real OS kernel",
+      "desk-r6-all-p72.png was captured while the loader gate was still up, so it is not a usable review shot"
+     ],
+     "coreGaps": [
+      "InkPass draws layer-0 ink lines over FX-layer objects, so wall and box outlines showed through transparent flame sprites. Worked around by building the flames as opaque inked geometry reshaped in place each frame",
+      "Light rig plus bloom threshold: up-facing surfaces render at about 1.4-1.6x albedo, so anything near white blooms. All beige/white/paper colours in desk.js are authored around #d0-#d8, and mapped paper textures use a grey tint. Any extra light on the shell's cream walls blooms, so the fire light is a low-intensity deep orange",
+      "interact tooltip labels are static strings; the firebox label is changed by writing interact.get('firebox').label directly",
+      "No OS under ?noos: desk.js runs its own stand-in boot sequence on pc-power only when ctx.os is absent, so the power button is never dead",
+      "Keyboard keycap ink lines turned to noise at station distance; desk.js moves the InstancedMesh to the FX layer when the camera is more than about 1.45 m away and back to the ink layer when close",
+      "devtools/shot.mjs: default wait is too short when several headless browsers run at once (loader gate still visible); used --wait 9000-12000. --eval accepts one expression only"
+     ],
+     "notes": "The desk module is complete and working at C:\\Users\\ChadKeith\\Chad-Maxing\\site\\src\\room\\desk.js; only that file and screenshots under devtools/shots were written. No core files were touched.\n\nLook-and-fix rounds this session: r2 baseline, r3 (bloom blow-out fixed by darkening whites, lamp became a spot light), r4 (gnome rebuilt with a face, flames rebuilt as geometry), r5 (beard/brows, cable reroute, POST header, fire light), r6 (wider fire that reaches the seated frame, charred box labels, darker keyboard well), r7 final set.\n\nAdditions beyond the brief, all working: west drawer pedestal with two drawers and a file-folder index, floppy eject, turbo '95' display, mug sip, pen cup rattle. Text on props comes only from site/data/projects.js; the three sticky notes use the exact wording given. The box is labelled PROD (do not touch).\n\nOne thing for the lead to decide: the fire keeps burning through desktop/shutdown/safe until the visitor uses the extinguisher. That is deliberate (visitor's choice wins) but easy to change via api.extinguish()."
+    }
+   },
+   {
+    "key": "v2:6576950d930353b496e9ea90564d260c92395219cf5b80e8e284e084fd744929",
+    "result": {
+     "files": [
+      "site/src/room/shell.js",
+      "devtools/shots/shell-final-p000.png",
+      "devtools/shots/shell-final-p060.png",
+      "devtools/shots/shell-final-p080.png",
+      "devtools/shots/shell-final-p100.png",
+      "devtools/shots/shell-final-p120.png",
+      "devtools/shots/shell-final-p165.png",
+      "devtools/shots/shell-final-p235.png",
+      "devtools/shots/shell-final-back.png",
+      "devtools/shots/shell-final-west.png",
+      "devtools/shots/shell-final-east.png",
+      "devtools/shots/shell-final-all-p080.png",
+      "devtools/shots/shell-final-all-p165.png",
+      "devtools/shots/shell-r1-*.png, shell-r2-*.png, shell-r3-*.png, shell-r4-*.png, shell-r5-*.png, shell-r6-*.png (look-and-fix round shots)"
+     ],
+     "api": "ctx.room.shell = {\n  group,                                  // THREE.Group 'shell'\n  cove: { y: 2.88, inset: 0.35, drop: 0.12, lip: 0.04, ceilY: 3.0, x0: -3.25, x1: 3.25, z0: -3.15, z1: 3.15 },  // x0..z1 = LED line rectangle at `inset`; soffit nose stands `lip` further in\n  door: { pivot, leaf, lever, levers, get open() },   // open = 0..1\n  setDoorOpen(t),                         // 0..1, drives pivot.rotation.y up to L.DOOR.openAngle\n  knock(), tryHandle(), peekMat(),\n  setLights(on, silent), get lightsOn, lightSwitch, mat,\n  hall: { group, sconce, lantern, light, namePlate, runner, setSconce(on), toggleSconce(), get sconceOn },\n  arm: { root, hand }\n}\nBus: emits 'lights:main' (bool) from the wall switch; also listens to 'lights:main' so the rocker follows the lights module.\nScroll: door scrubbed P.DOOR_START..P.DOOR_END (power2.inOut, reversible); creak + latch click at P.DOOR_START+0.002; settle wobble at P.DOOR_END-0.006; arm scrubbed P.HAND_START..P.HAND_END.\nAudio defined: knock, pat, matflap, tink, leverclack (uses core 'switch').",
+     "interactives": [
+      "door — knock (audio 'knock') + leaf rattle; toast every third knock; always: true",
+      "door-handle — hall-side brass lever: clack + dip; before the door starts opening it walks you in via scroll.goTo('room'), afterwards it just jiggles; always: true",
+      "door-handle-inside — room-side lever, same behaviour; always: true",
+      "nameplate — brass 'CHAD KEITH / CITO' plate: ding, wobble, toast; always: true",
+      "sconce — toggles the hallway lantern (bulb glow, halo, wall pool, PointLight) and swings it; always: true",
+      "entry-mat — peels a corner of the 'oh. it's you.' mat to reveal the spare key, toast, flops back",
+      "light-switch — rocker flips, 'switch' sfx, bus.emit('lights:main', isOn); starts on"
+     ],
+     "verified": [
+      "node --check site/src/room/shell.js passes (run after every patch and at the end); grep finds no console.*, debugger, TODO or 'coming soon' in the file",
+      "No ERR or warning lines in any shot run this session (output filtered only for SHOT lines)",
+      "Final required poses with ?go&noos&mods=shell, all taken; viewed: devtools/shots/shell-final-p000.png (panel-1 composition, door centred, sconce + name plate right), shell-final-p080.png (arm reaching, hand on door), shell-final-p235.png, shell-final-back.png (look-back), shell-final-west.png, shell-final-east.png. shell-final-p060/p100/p120/p165.png were taken but not opened; I viewed the identical-code shell-r5-p060/p100/p120/p165.png instead",
+      "Arm p=0.06/0.08/0.10/0.12 compared against storyboard panel 1: striped red/yellow sleeve with blue lines, open hand; invisible at 0.12",
+      "Arm measured by eval at 15 scroll points: visible only for p 0.046..0.114, nearest vertex 0.617 m from the camera (min depth 0.322 m), hidden at 0.044 and 0.116",
+      "Full scene (all modules, time forced to 13:00): shell-r4-all-p235.png, shell-r4-all-back.png, shell-r4-all-west.png, shell-r4-all-tv.png, shell-r5-all-east.png, shell-final-all-p165.png, shell-final-all-p080.png — cream walls, cove LED strip sits on the new soffit, TV/clock/frames/switch areas clear of trim, light switch and LED controller on clear wall",
+      "__interact.ids() with mods=shell returns exactly the seven ids listed",
+      "All seven ids clicked via --eval __interact.click(id), every call returned true, no errors: door x4, nameplate, sconce x3, entry-mat, light-switch x3, door-handle, door-handle-inside x2",
+      "shell-r5-i-hall.png: sconce off, knock and nameplate toasts showing",
+      "shell-r5-i-mat.png: mat corner peeled, key visible, toast",
+      "shell-r5-i-handle.png: door-handle at p=0.03 walked the camera into the room (shot 4.2 s after the click)",
+      "shell-r5-i-switch.png (full scene): after clicking light-switch, [shell.lightsOn, lights.state.main] = [false,false] and the room dims — switch and lights module stay in sync",
+      "setDoorOpen(0.5) called without error; cove object read back by eval",
+      "Detail shots viewed: shell-r6-sconce.png, shell-r6-switch.png, shell-r6-doorinside.png, shell-r6-threshold.png, shell-r6-diag.png, shell-r4-hallback.png, shell-r4-hallside.png, shell-r4-crownzoom.png"
+     ],
+     "unfinished": [
+      "Frame cost was not measured; the <2 ms budget is unverified (the updater only writes material values when the door, sconce or hemisphere level changes, and allocates nothing per frame by design)",
+      "Direct sun on the cream wainscot still blooms to white: a patch low on the east wall in the full scene at 13:00 (shell-r5-all-east.png). I lowered wall/trim albedo to reduce it but could not remove it without making unlit walls khaki again. With mods=shell there is no north wall, so the sun pours in and the east/west shots show a much larger white-out that the full scene does not have",
+      "No floor door-stop; the door stops at L.DOOR.openAngle (about 100 degrees), so it stands free rather than resting against a wall",
+      "The additive pane-light patch on the hallway runner reads grey-blue rather than warm from a very low camera (shell-r6-threshold.png); it is out of frame on the rail poses I checked and I left it",
+      "core/ui.js header was not read (only ui.toast is used); storyboard panels 4-6 were not viewed (not relevant to the shell)",
+      "Interactions were exercised through __interact.click only, not real pointer clicks, and sounds were not auditioned (headless)"
+     ],
+     "coreGaps": [
+      "Lighting rig: walls, ceiling and trim are lit almost only by the hemisphere light's brown ground colour, so cream surfaces render khaki and the ceiling darker than the walls. Worked around locally with emissive 'lift' on wall/ceiling/trim/soffit materials, rescaled each time engine.lights.hemi.intensity changes so the room still dims with the switch and time of day. A core ambient/bounce term would be cleaner",
+      "Ink pass: creases of roughly 45-60 degrees or sub-pixel faces draw dashed/stippled lines, shallower creases draw none. Worked around by modelling mouldings with gentle faces the pass ignores and adding the pen lines as thin dark-brown geometry bands",
+      "Bloom threshold 0.9 plus sun 2.1 means any near-white surface in direct sun blows out; not fixable from a room module",
+      "devtools/shot.mjs: with more than three headless shots in parallel and the default wait, the loader overlay is captured; used --wait 6000-9000 and at most three in parallel",
+      "No query param to force time of day; full-scene shots depend on the wall clock unless --eval __office.room.windows.setTimeOfDay(13) is added"
+     ],
+     "notes": "The file at site/src/room/shell.js was not a smoke-test stub when I started: it already held a complete ~966-line implementation of this same brief, last modified about four hours earlier. I kept it as the draft and reworked it rather than rewriting from scratch (now ~1030 lines); the pre-session copy is at C:\\Users\\ChadKeith\\AppData\\Local\\Temp\\claude\\s\\082281771412\\scratchpad\\shell.before.js. Door, hallway, sconce, name plate, mat, switch, arm rig and sfx are largely from that draft.\n\nWhat I changed over five look-and-fix rounds: cream emissive lift on walls/ceiling/trim; all trim (baseboard, chair rail, crown, panel frames, soffit) rebuilt as painted-line mouldings so ink lines are continuous; soffit redesigned with a nose and leaning fascia; south-wall panel narrowed so the light switch and the lights module's LED controller sit on clear wall; ellipsoid palm and gathered sleeve folds on the arm; sconce glow reduced; hall dimmed and cooled; door settle wobble at the end of the swing; switch now listens to 'lights:main'. Trim depth near L.TV / CLOCK / frames / switch is at most 1.9 cm (chair rail); crown (9.2 cm) is above 2.73 m and baseboard (2.4 cm) at floor level.\n\nOutside my lane, not touched: the furniture module has a framed portrait photo of a real-looking person on the cabinet by the door (visible in shell-r4-all-back.png) — worth a privacy check by its owner."
+    }
+   },
+   {
+    "key": "v2:fd5778e5b21ee1800fb71cf12511e48d183e23c86ccf9c5700752663fe3d770b",
+    "result": {
+     "files": [
+      "site/src/room/furniture.js",
+      "site/src/room/clock.js",
+      "devtools/shots/furniture-final-*.png",
+      "devtools/shots/furniture-final2-*.png",
+      "devtools/shots/furniture-{a1,a2,b1,c1,d1,e1,f1,g1,x1,x2,x3}-*.png (working rounds)"
+     ],
+     "api": "ctx.room.furniture = {\n  group, tableTopY, credenzaTopY, rug,\n  couch: { group, squish(side?, amt?), squishBack(), sit() },   // sit() = squish + scroll.goTo('tv')\n  pillow: { flip(), state },\n  cat: { pet(), state },\n  table: { group, topY },\n  mug: { sip(), refill(), state:{level,busy,sips} },\n  coaster: { flip() },\n  book: { open(), close(), state },                              // opens CK-010\n  credenza: { group, topY, doors, drawer, toggleDoor(i, open?), toggleDrawer(open?) },\n  meh: { next(), state:{mood} },\n  coffee: { brew(), pour(), state:{level,brewing,pouring,pots} },\n  tuity: { group, hop(), glance(), state:{hops,busy} },\n  cabinet: { group, topY, doors, drawer, toggleDoor(i, open?), toggleDrawer(open?) },\n  photo: { look() }, trophy: { celebrate(), state },\n  stickFrame: { knock(), state:{crooked,knocks} }, catFrame: { meow() },\n  plant: { rustle(), state },\n  shelf: { pull(projectId), ids },                               // 14 ids\n  duck: { squeak() }, succulent: { poke() }\n}\nctx.room.clock = { group, spin(), timeString(), state }\nBus consumed: 'tv:on' -> tuity hops once (no toast). Scroll beat: scroll.cross(0.512) forward -> couch cushion squish.",
+     "interactives": [
+      "couch - seat cushions squish/rebound, then scroll.goTo('tv') (label Couch, hint Sit down and watch)",
+      "couch-back - tufted back cushion squish",
+      "throw-pillow - flips over (two faces) with a pomf",
+      "cat - purr, slow stretch, tail flick, hearts, toast",
+      "coffee-mug - lifts, sips, steam puff; level drops and persists; empty-mug line when dry",
+      "coaster - flips like a coin and lands",
+      "swarm-book - book opens, then ui.showProject('CK-010')",
+      "credenza-door-l / credenza-door-r - swing open/shut with creak",
+      "credenza-drawer - slides out/in",
+      "credenza-stb - set-top box on the open shelf -> CK-083",
+      "credenza-binder - 'MSP invoices (retired)' binder -> CK-051 (pointer-enabled only with left door open)",
+      "credenza-router - blinking router -> CK-050 (left door open)",
+      "credenza-drives - backup drive stack -> CK-057 (right door open)",
+      "credenza-dongles - 'BLUETOOTH DONGLES (cursed)' box -> CK-040 (right door open)",
+      "meh-frame - doodle spins and cycles meh / fine. / ok!",
+      "coffee-maker - brew (drips, carafe fills over ~5 s, steam, LED amber->green, ding, toast) or, when the pot is full, pour (carafe tips, refills the mug on the coffee table)",
+      "tuity - hop with boing + squeak + spin + sparkles + toast",
+      "cabinet-door-l / cabinet-door-r / cabinet-drawer - open/close",
+      "cabinet-acorns - acorn jar -> CK-095 (left door open)",
+      "cabinet-octotetris - game box -> CK-104 (right door open)",
+      "chad-photo - toast 'That is Chad. He built everything in here.' then ui.showIndex()",
+      "trophy - '3 GITHUB STARS' trophy wobble, sparkles, dry toast",
+      "stick-frame - knocks crooked with creak; click again straightens",
+      "cat-frame - meow + wobble",
+      "plant - rustle, drops a leaf that drifts and fades, toast",
+      "book-CK-001, -003, -026, -005, -007, -019, -036 (top shelf) and book-CK-060, -059, -050, -028, -043, -099, -104 (lower shelf) - spine slides out, ui.showProject(id)",
+      "rubber-duck - squeak/quack bookend, toast",
+      "succulent - poke wobble, toast",
+      "clock (clock.js) - hands spin wildly and settle on real time, whirr + chime + time-aware toast; hover hint shows current time"
+     ],
+     "verified": [
+      "node --check passes on site/src/room/furniture.js (1855 lines) and site/src/room/clock.js (178 lines) after the last edit; grep finds no console.*, debugger, TODO or FIXME in either file",
+      "Full interaction sweep in one page with all modules: all 45 registered ids clicked via __interact.click, zero ERR lines, 23 project/index modals opened and closed (swarm-book, 5 credenza items, 2 cabinet items, chad-photo index, 14 books); second-state pass (stick-frame straightened, doors/drawers closed, meh cycled back to 0, mug sipped down to level 0.22); couch click moved scroll 0.300 -> 0.570 and station to 'tv'; shelf.pull('CK-060') opened its card; clock.timeString() returned local time. Shots: devtools/shots/furniture-g1-sweep.png, furniture-final2-sweep.png",
+      "Rail poses with all modules, zero ERR: p=0.235, 0.455, 0.57, 0.68, 0.165 and cam=0,1.5,0,3.6,1.3,1.2,55 -> devtools/shots/furniture-final2-p0235.png, -p0455.png, -p057.png, -p068.png, -shelf.png and furniture-final-p0165.png. At p=0.57 nothing overlaps the TV; Tuity, meh frame and coffee maker all sit below the TV bottom edge",
+      "Sit-down transition p=0.48, 0.50, 0.515 and stand-up p=0.64 checked for near-lens clipping by cat/pillow: none (devtools/shots/furniture-e1-sit48.png, -sit50.png, -sit515.png, -stand64.png)",
+      "tv:on beat: at p=0.57 the TV turns on and Tuity hops with sparkles and no toast (furniture-final2-p057.png); sweep also emitted bus 'tv:on' directly and tuity.state.hops incremented",
+      "Mid-animation screenshots looked at: couch squish + pillow flip (furniture-d1-squish.png), cat pet with hearts (d1-pet.png), mug sip + coaster flip (d1-sip.png), swarm book -> CK-010 card (d1-book.png), Tuity hop (d1-tuityhop.png), meh -> 'fine.' (d1-meh.png), trophy + plant (d1-trophy.png), stick frame crooked (d1-stickknock.png), falling leaves (d1-leaf.png), book pull + duck + succulent (d1-pull.png), clock spin (d1-clockspin.png, e1-clock.png), brew mid/done and pour (f1-brewmid.png, final-brewdone.png, final-pour.png, final2-coffee.png), credenza open with contents (f1-credopen.png), binder/router/drives cards (f1-binder.png, f1-router.png, f1-drives.png), cabinet acorns -> CK-095 (f1-acorns.png), chad photo toast (f1-photo.png)",
+      "Isolation loads with zero ERR: ?mods=shell,furniture,clock (furniture-final-iso057.png, -iso0455.png) and ?mods=furniture,clock with 45 ids registered (furniture-final2-noshell.png)",
+      "Prop copy cross-checked against site/data/projects.js for CK-010, 040, 050, 051, 057, 083, 095, 104, 007 (33 pages, 5,200+ banned, 4TB, 3 GitHub stars); OctoTetris copy corrected from 'eight players' to match the data"
+     ],
+     "unfinished": [
+      "Frame cost was not measured; I did not profile the module against the 2 ms/frame budget. Idle work is a 48-sprite pool plus a handful of sin-driven transforms, with merged static geometry, but that is a design claim, not a measurement.",
+      "Sound was not listened to. Headless runs only prove the audio.sfx/define calls execute without errors.",
+      "Real pointer input was not tested: no --click/--move shots, so hover hints (including the clock's live-time hint), highlight outlines and the pointer-only 'enabled' gating of items inside closed doors are unverified. __interact.click bypasses 'enabled'.",
+      "Shelf spans z 1.78-2.9 rather than the full 1.75-3.1 in the brief, to keep clear of the plant canopy; it carries 14 books, not 12.",
+      "Storyboard panels 1, 5, 6 and the office reference photo were not opened; panels 2-4, the film contact sheet and cat.jpg were.",
+      "Close-up only: the plant's leaf masses show faceted silhouettes and the cat's cheek pads still read slightly as a face within a face. Both look fine from every rail pose.",
+      "With ?mods=furniture,clock or shell,furniture,clock (no windows/lights) the bare sun blows out the clock face, meh frame and Tuity. This does not happen with the full module set, so I left it."
+     ],
+     "coreGaps": [
+      "Transparent blending is linear-space, so T.glass at its default alpha turns pale glass over dark coffee into flat grey. Worked around locally: carafe glass is T.glass('#f6ead6', 0.03), FrontSide only.",
+      "No-outline glass has no silhouette. Worked around with an ink-only twin mesh on layer 0 (MeshBasicMaterial colorWrite:false, depthWrite:false): invisible in the colour pass, drawn by the engine's normal/depth override pass so the carafe gets an ink line. This relies on engine.js rendering layer 0 with scene.overrideMaterial; if that changes, the carafe loses its outline.",
+      "bus event 'tv:on' is not in the documented event table. furniture.js listens for it; the TV module does emit it today (verified at p=0.57).",
+      "interact.click(id) ignores the item's 'enabled' flag, so test clicks reach items behind closed doors.",
+      "Not mine, for the lead: the TV bias-light LED strip flashes bright white on any interaction and blooms into a glare column right above the coffee maker (visible in furniture-final-pour.png; confirmed still present with my FX group hidden in furniture-x3-nofx.png).",
+      "Not mine: site/src/room/whiteboard.js threw 'ReferenceError: lastRev is not defined' at line 655 on every frame during one batch (d1). It was gone in later runs, so presumably mid-edit by its owner."
+     ],
+     "notes": "Both files already existed as complete implementations when this session started (from an earlier run of the same assignment), so this was an audit-and-refine pass over six look-and-fix rounds, not a rewrite. Nothing outside the two assigned files was edited; only PNGs were added under devtools/shots/.\n\nChanges this session in furniture.js: cat face, ringed legs, toe-lined paws, haunch and bigger ears; Tuity's tv:on hop no longer fires a toast; OctoTetris copy fixed; cabinet face rail closing a sliver between doors and drawer; couch tuft pinch-crease texture; chunkier rug tassels, with the ones hidden under the couch removed; curved shelf brackets with brass screws; plant canopy repainted with loose leaves lying along the surface; carafe glass, glint and outline reworked; steam made softer and moved to the right emit points.\n\nChange in clock.js: hands switched from T.toon to T.flat dark ink/red so they stay readable in any light, and the glass tint was lowered. The file is otherwise as found.\n\nThe x1/x2/x3 shots are diagnostic experiments and can be deleted."
+    }
+   },
+   {
+    "key": "v2:48f55aa056b445cf34ca9573175d8377d70048c7bbb9c5e663dd129f13fbd2e1",
+    "result": {
+     "files": [
+      "site/src/room/tv.js",
+      "site/src/tv/fortuitv.js",
+      "site/src/tv/draw.js",
+      "site/src/tv/home.js",
+      "site/src/tv/inputs.js",
+      "site/src/tv/highway.js",
+      "site/src/tv/works.js",
+      "site/src/tv/control.js",
+      "site/src/tv/uplink.js",
+      "site/styles/tv.css",
+      "devtools/shots/tv-final-*.png (21 final shots; older tv-r2-*/tv-r3-* shots are earlier rounds)"
+     ],
+     "api": "ctx.room.tv = {\n  group, remoteProp, screen (THREE.Mesh), canvas (1280x720 HTMLCanvasElement), launcher,\n  power(on: boolean): boolean,   // returns the new on-state; keeps state.tvOn in sync, emits bus 'tv:on' / 'tv:off'\n  toggle(): boolean,\n  press(key): boolean,           // 'left'|'right'|'up'|'down'|'ok'|'back'|'home'|'menu'|'power'|'mute'|'volup'|'voldown'; true if the TV consumed it\n  home(): void,\n  remote(): void,                // opens ui.panel id 'remote'\n  lean (get/set, 0..1),          // strength of the seated lean-in dolly\n  state: { on, lean, screen ('home'|'highway'|'list'|'detail'|'control'|'uplink'|'hdmi1'|'hdmi2'|'hdmi3'|'mirror'|'film'|''), intent (null|'on'|'off'), settings }\n}\nlauncher (site/src/tv/fortuitv.js createFortuiTV(env)): boot(), shutdown(), screensaver(), wake(), armFilmPass(), setSleep(min), open(id,arg), replace(id,arg), back(), home(), press(key), pointer(x,y,click), update(dt), draw(), set(key,value), wantsFilmSound(), chromeHidden, settings {games, menuSound, filmSound, brightness, picture, sweep}\nQuery param: ?tvlean=0..1 (0 disables the lean-in); the lean is also off whenever ?cam= is present.",
+     "interactives": [
+      "tv-screen: hover moves launcher focus via event uv, click selects; clicking the dark glass turns the set on",
+      "tv-power: bezel power pod, toggles power (red standby LED when off, gold when on)",
+      "tv-remote: remote prop at the centre of the coffee table; hops and opens the on-screen remote panel",
+      "tv-note: sticky note hanging off the bottom bezel; flutters, paper sfx, cycles three one-line toasts",
+      "HUD chip 'Remote' (shown at the tv station): opens the same panel",
+      "ui.panel id 'remote' buttons (data-key): power, mute, up, down, left, right, ok, back, home, menu, voldown, volup",
+      "Keyboard, only when state.station === 'tv' and no modal and not os-active: arrows, Enter = ok, Backspace/Escape = back, H = home, P = power, M = mute, L = menu/list toggle, +/- = volume. Up/Down on Home are deliberately not consumed so the page can still scroll",
+      "Launcher dock: CAST SCREEN (Uplink radar, OK opens ui.showProject), HDMI 1 (no signal, bouncing FORTUITY mark), HDMI 2 (CHAD-PC, OK calls scroll.goTo('desk')), HDMI 3 (colour bars), MIRROR (nothing to mirror), FILM (Tuity film full screen with sound; OK pause, left/right skip 10 s), APPS (The Highway rhythm game, or the list view when Menu games is off; MENU/L swaps between them), SETTINGS (Control Room: Sound, Picture, Sleep, Cast, About, Fortuity)",
+      "Scroll beats: forward across L.P.TV_ON powers on unless the visitor turned it off; forward across L.P.TV_OFF or backward across L.P.TV_ON drops to the muted, chrome-less film screensaver"
+     ],
+     "verified": [
+      "node --check passes on site/src/room/tv.js and all eight site/src/tv/*.js files; no console.log/debugger/TODO left in them",
+      "Seated view p=0.57 at 1440x900 with mods=shell,furniture,tv, zero ERR lines, every screen shot and looked at: devtools/shots/tv-final-seat-home.png, -seat-highway.png, -seat-list.png, -seat-detail.png, -seat-control.png, -seat-control-fortuity.png, -seat-uplink.png, -seat-hdmi1.png, -seat-hdmi3.png, -seat-mirror.png, -seat-film.png, -seat-remote-panel.png, -seat-off.png (I opened home, highway and remote-panel from this final set; the other screens I reviewed as raw canvas dumps in earlier rounds, not these exact files)",
+      "Other poses, zero ERR lines: devtools/shots/tv-final-p0235.png (TV is out of frame at that rail pose; only the remote prop is visible), tv-final-close-off.png and tv-final-close-on.png (cam 1.2,1.5,0.3,3.56,1.55,0.3,40), tv-final-side.png, tv-final-remote-prop.png, tv-final-seat-nolean.png (?tvlean=0), tv-final-fullroom.png (all room modules, ?noos)",
+      "All four interact ids exercised with __interact.click with no errors: tv-screen (turns set on from off), tv-power, tv-remote, tv-note",
+      "Real mouse on the leaned-in screen: hover reports hoveredId 'tv-screen'; click on the Settings tile opened Control Room; clicks on a wheel medallion, the hub and a fader row all landed",
+      "Real keyboard at the tv station: ArrowLeft+Enter, Backspace x2, H, M (mute on/off), P (off, then on); with a project modal open ArrowRight and H were ignored; ArrowDown on Home is not preventDefault-ed, ArrowLeft is",
+      "On-screen remote DOM buttons clicked: left, ok, volup, back, menu, home, mute x2, voldown, power x2, all with the expected state change",
+      "Story logic: auto-on at p=0.57; P off sets intent 'off' and the set stays off after leaving and returning; with intent on, jumping to p=0.7 leaves on=true, screen home, chrome hidden, video muted and paused; power(false) via API then re-entering keeps it off; state.tvOn tracked state.on in every check",
+      "Film sound gating: at the station on Home wantsFilmSound=true, video unmuted, AudioContext running; after walking away wantsFilmSound=false and video muted. Not verified by ear",
+      "Settings: Menu games off makes Apps open the list; Menu sound and Film sound toggles flip; brightness 1.00 -> 0.70 changed the screen material colour (dadada) and Warm mode tinted it (fff7ea); sleep timer shows a countdown on Home; Sleep now powers off with intent 'off'; About -> dossier and Uplink OK -> ui.showProject both opened the modal; list detail OK opened the modal",
+      "All 105 works reachable: list header reads '105 WORKS - 10 SHELVES', 104 downs lands on CK-105 and its detail shows '105 / 105'",
+      "HDMI 2 OK -> scroll.goTo('desk'): station became 'desk', p 0.770",
+      "Idle chrome fade: forcing idle to 24.5 s then waiting gave chromeHidden=true; next key press restored it",
+      "Cost: launcher draw 0.13-0.43 ms per redraw across home/highway/list/control/uplink (200-draw average in headless Chrome); frame average 14.7 ms with TV on vs 13.6 ms off"
+     ],
+     "unfinished": [
+      "Audio was never listened to: sfx names, the 124 BPM highway sync and the 60% film gain were checked only through state, not by ear",
+      "The Highway was not played for accuracy: I confirmed tiles, lanes, hints and that a hit path opens the detail screen in an earlier round, but did not measure hit-window timing against the music",
+      "The real 25 s idle wait was not sat through; the fade was triggered by setting the idle counter to 24.5 s",
+      "Sleep timer expiry was not waited out (only that it arms, counts down on Home, and that Sleep now powers off)",
+      "Full site with the OS loaded (devtools/shots/tv-final-fullsite.png) was taken but not opened; that run printed 404 ERR lines for site/src/os/apps/*.js (find, recycle, terminal, games, calc), which belong to another builder. With ?noos the full room has zero ERR lines",
+      "Under the dev server one 'ERR requestfailed ... tuity-film.mp4 net::ERR_ABORTED' line appeared once in a 90 s test run. It is Chrome cancelling its own media range request, most likely at the film's loop point because devtools/serve.mjs sends cache-control: no-store. No console error, playback continued. It did not appear in any final shot run. I did not change it",
+      "List view shelf names in the left rail are truncated with an ellipsis (full names show on the detail screen); left as is",
+      "At p=0.235 the TV is not in frame, so that required pose only shows the remote prop on the coffee table"
+     ],
+     "coreGaps": [
+      "RAIL framing at the tv station (hold keys p 0.52-0.62, seat at x -2.72, fov 33) puts the TV at about 470 px wide in a 1440 viewport, too small to read a 1280x720 UI. Worked around locally in tv.js with a lean-in: an additive camera position offset applied after scroll.tick, engaged about 0.55 s after settling with the TV on, scroll-linked on the way out so it reverses exactly. The screen then fills about 64% of the viewport width. Disable with ?tvlean=0 or room.tv.lean = 0. A closer rail key would be the cleaner fix",
+      "Pointer parallax in core/scroll.js swings the camera with the mouse, which made dock tiles slide away from the cursor at that zoom. tv.js counter-rotates the camera by 82% of scroll.rig.yaw/pitch while leaned. This depends on scroll.rig being exported with yaw and pitch (it is today; the code is guarded and becomes a no-op if that changes)",
+      "interact hover picking uses the previous frame's camera matrix, so only a position offset (not an fov change) stays pick-consistent; that is why the lean is a dolly rather than a zoom",
+      "launcher.boot() was being clobbered by a boot timer property of the same name in fortuitv.js, so the second power-on in a session threw 'launcher.boot is not a function'. Fixed by renaming the timer to bootT (my file, not core, listed here because it was a real bug in the pre-existing code)",
+      "The core caption and hint at the tv station ('FortuiTV ... Arrow keys or the remote', 'click the TV or use the arrow keys') sit over the cabinet just under the screen; they do not cover the UI but do crowd it",
+      "Another module draws a yellow LED backlight around the TV when all room modules load (visible in tv-final-fullroom.png); it coexists with the set but was not coordinated with me"
+     ],
+     "notes": "All assigned files already existed from an earlier interrupted run of this same assignment and implemented most of the brief; this session was review, bug-fixing and polish on top of them rather than a from-scratch build. Changes this session: lean-in camera and parallax steadying; sticky note moved off the wall moulding to hang from the bezel and made interactive; boot() crash fix; wake() so chrome returns when the visitor comes back to the station; Up/Down on Home handed back to the page; dock widened so CAST SCREEN fits; HDMI 2/3 and MIRROR layout fixes plus a mirror gradient bug; Uplink conic sweep and names without parentheticals; Control Room lock pill and per-item hint lines; About copy; Highway beat bars and a MENU / L key hint; hint caps can now show literal letters; remote panel widened and its key note shortened; dock focus now plays the select sfx. The film asset contains cartoon office people; it plays as supplied and nothing of them is redrawn. The About text quotes the CK-083 description from site/data/projects.js verbatim, which includes a TV brand name. No commits were made. Scratch driver and canvas dumps are in C:\\Users\\ChadKeith\\AppData\\Local\\Temp\\claude\\s\\082281771412\\scratchpad (tvrun.mjs, steps-*.json, cv\\*.png)."
+    }
+   },
+   {
+    "key": "v2:a54d387d1e269e854a97379f4eb23e94318d5d27c2a4bc4165a1725c90275957",
+    "result": {
+     "files": [
+      "site/src/room/windows.js",
+      "site/src/room/lights.js",
+      "site/styles/lights.css"
+     ],
+     "api": "ctx.room.windows = { group, shades[5] ({x, t, ...}), vista, keypad, mainFactor (number, written by lights), get openness (0..1 average), get timeOfDay (hour), get timeName ('night'|'dawn'|'day'|'golden'|'dusk'), setShade(i, t, opts?{animate,...}), setAll(t, opts?{stagger}), toggleShade(i), setTimeOfDay(hour), cycleTime() }. Bus events emitted: 'shades' (openness), 'timeofday'. Sfx defined: shade-tick, shade-stop, shade-roll, time-skip.\n\nctx.room.lights = { group, state {power, color, brightness, mode, lamp, main}, modes ['solid','breathe','rainbow','chase','party','fire'], strips, setColor(hex), setBrightness(0..1), setMode(name), setPower(bool), setMain(bool, opts?), setLamp(bool, {silent}?), toggleLamp(), openPanel(), closePanel() }. Listens to bus 'lights:main' (boolean); emits bus 'led' (state). Persists {power,color,brightness,mode,lamp} to localStorage 'office.led'. Sfx defined: led-tick, led-sweep, led-off, led-mode, lamp-chain.",
+     "interactives": [
+      "shade-0 … shade-4: click toggles that bay's roller shade up/down with an elastic settle and shade sfx; vertical drag sets its height. A raised shade has an invisible grab zone under the cassette so it can still be caught.",
+      "shades-up / shades-half / shades-down: three-button keypad on the mullion at x=0.72, y=1.3; sets all five shades to 0 / 0.5 / 1 with a left-to-right stagger, button press bounce and LED blink.",
+      "window-glass: click skips the time of day (day -> golden -> dusk -> night -> dawn) with a toast in Chad's voice; drag still looks around.",
+      "led-cove, led-window, led-tv, led-desk: clicking any LED strip opens the 'Mood lighting' control card (ui.panel id 'led').",
+      "led-controller: wall dial beside the light switch; opens the same card.",
+      "floor-lamp: pull chain toggles the lamp (chain bob, shade squash, warm point light, glowing shade); state persists.",
+      "LED card controls (DOM, data-ui): LEDs / Ceiling / Lamp rocker switches, eight colour swatches plus a native colour input, brightness slider, six mode buttons.",
+      "Story beats: crossing L.P.SHADES_START forward rolls the shades up left to right, backward lowers them; crossing L.P.LED_ON forward sweeps the strips on, backward fades them out (the visitor's saved power setting is kept)."
+     ],
+     "verified": [
+      "node --check passes on site/src/room/windows.js and site/src/room/lights.js after the last edit; no ERR or WARN line was printed by any shot.mjs run in the final rounds; grep found no console.log / TODO / debugger in either file.",
+      "Required poses, daytime, mods=shell,windows,lights (all viewed): devtools/shots/windows-final-p0235.png, windows-final-p057.png, windows-final-p088.png, windows-final-wide.png (cam=0,1.5,2.5,0,1.4,-3.5,62).",
+      "Close-ups (viewed): devtools/shots/windows-final-shade.png (shade at 0.62, linen weave, bar, pull ring), windows-r9-keypad.png (keypad after enlarging), lights-r4-ctl.png (wall controller, taken earlier in the session).",
+      "Time of day (viewed): windows-final-golden.png, windows-final-dusk.png, windows-final-night.png; day in every other shot. Blimp and gulls: windows-r6-sky.png.",
+      "Standalone ?mods=windows,lights (viewed, no errors): windows-r9-alone.png, windows-r9-alone-night.png.",
+      "With neighbouring modules (viewed): windows-r9-tvpose.png (TV bias strip around the real TV, p=0.57), windows-r9-desk.png (p=0.77 with desk), windows-r5-seat.png (p=0.88 with desk), lights-final-deskglow.png (under-desk strip lines up with the real desk edge), lights-final-full.png and windows-r8-story-a/b/c.png (all modules: shades down at p=0.15, mid-roll, fully open).",
+      "LED modes in the moody room (viewed): lights-r7-rainbow.png, lights-r7-party.png, lights-r7-fire.png, lights-r7-chase.png, lights-r7-breathe.png. lights-r7-rainbow-day.png was produced without errors but I did not open it.",
+      "bus.emit('lights:main', false): hemi dropped to 0.84 (42% of 2.0), fill to 0.36, downlights dim; shot lights-final-main-off.png. setMain(true/false) and a click on the shell's 'light-switch' keep lights.state.main and shell.lightsOn in step both ways.",
+      "__interact.click exercised with state read back: shade-2 -> [0,0,1,0,0]; shades-half -> all 0.5; shades-down -> all 1 (openness 0, sun 0.18, hemi 1.6); shades-up -> all 0 (sun 1.3, hemi 2.0); window-glass -> 'golden' with toast; floor-lamp toggled off and on; led-cove, led-window, led-tv, led-desk and led-controller each opened the card (lights-r7-panel.png, viewed).",
+      "Real pointer events (dispatched PointerEvents, not the test hook): click on a raised shade lowered it (t=1), dragging the bar set it to 0.6 and it stayed, glass click advanced day -> golden, all three keypad buttons hover-pick correctly from the p=0.235 camera and a real click on 'half' set all shades to 0.5. Shots windows-r9-drag.png and windows-r10-half.png were written but not opened.",
+      "Story: jumping scroll 0.235 -> 0.08 lowered all shades (openness 0); back to 0.235 raised them and re-swept the LEDs (lights-r9-sweep.png shows the roll and sweep mid-flight).",
+      "API calls: setPower(false/true), setBrightness(0.5), setColor('#22d3c5'), setMode for all six modes, setLamp, openPanel/closePanel (card removed from the DOM after its close animation); localStorage 'office.led' read back with the expected values.",
+      "Lamp: lights-r6-lampwide.png (off, cord and outlet), lights-final-lamp-on.png (on, moody room)."
+     ],
+     "unfinished": [
+      "Frame cost was not measured. The engine does not expose the renderer to --eval and headless timing is not representative; the update loops are allocation-free by inspection only.",
+      "Audio was never heard: every sfx is defined and called, but only silent headless runs were made.",
+      "Sunlit near-white surfaces still bloom: the tops of the window rails and sill go white-hot in daylight close-ups (windows-final-shade.png, windows-final-p088.png), and at p=0.57 with only shell+windows+lights loaded a sun patch on the south wainscot blows out (windows-final-p057.png). With the TV and furniture loaded that patch is covered (windows-r9-tvpose.png). I lowered the sun per time of day as far as the floor sun patches allow; the rest needs a rig or bloom-threshold decision by the lead.",
+      "Touch input and small viewports were not tested; all checks were at 1440x900 with mouse-type pointer events.",
+      "Two shots were not opened after capture (lights-r7-rainbow-day.png, windows-r9-drag.png, windows-r10-half.png); their runs printed the expected state and no errors.",
+      "Earlier-round shots (r5, r6) predate the final keypad enlargement and sun-glow reduction; only the windows-final-* and lights-final-* set reflects the last edit."
+     ],
+     "coreGaps": [
+      "Exposure: the engine rig (hemi 2.0 + sun 2.1 + fill 0.9) with bloom threshold 0.9 pushes any near-white lit toon surface over the threshold. Worked around locally by scaling engine.lights.sun per time of day (day 0.62x, golden 0.8x, night 0.16x) and cutting my LED/lamp additive gains. The shell's emissive 'lift' on walls and ceiling, added while I was working, scales with hemi and stacks on top of this.",
+      "The toon ramp gives back-facing surfaces about 55% of every unshadowed light, so point lights leak through walls and props; LED and lamp PointLights are kept weak and offset for that reason.",
+      "Controller position deviates from the brief: x = L.LIGHT_SWITCH.x + 0.135, not + 0.22. At + 0.22 the plate was pierced by the south-wall panel moulding that starts near x=1.06.",
+      "The window-head LED strip is mounted under the shell's soffit when ctx.room.shell.cove exists, because the soffit block fully hides the header wall the brief placed it on. Without the shell it falls back to the header wall.",
+      "setMain calls ctx.room.shell.setLights(on, true) when present so the wall rocker stays in sync with the card; without the shell it emits 'lights:main' itself.",
+      "The engine does not expose the renderer (no renderer.info via __office.engine), so draw calls and frame cost could not be read from --eval.",
+      "Pointer hover tests are sensitive to the camera's mouse-look drift: a projected screen point goes stale by a few pixels after the pointer moves. Not a bug, but small targets need re-projection in automated tests."
+     ],
+     "notes": "Both modules and the stylesheet already existed from an earlier run of this assignment; I continued them rather than starting over. lights.css was not changed in this session.\n\nChanges made in this session:\n- windows.js: lower sun strength per time of day; softer golden/dusk sun glow; darker exterior ledge; planters and ledge now tint with time of day (they were daylight-bright at night); shade fabric and bar moved closer to the glass; invisible grab zone on raised shades; keypad scaled 1.38x so it can be hit from the doorway; a slow blimp lettered 'CHADOWS 95' and an occasional flock of gulls in the sky.\n- lights.js: window strip relocated under the soffit; LED halo and point-light gains reduced in bright mode; floor lamp rebuilt (turned brass stem, pleated linen shade, bead pull chain, cord to a wall outlet); controller moved and given a readable 'MOOD' tag; setMain keeps the shell's wall switch in sync.\n\nDev-only artefacts, not bugs: with the desk module absent the under-desk strip floats in mid-air, and with the shell absent the sky dome leaves a dark region behind the camera at the TV pose.\n\nLocal time during testing was around midnight, so the default vista is night; day shots were forced with setTimeOfDay(13).\n\nHousekeeping: I deleted my own temporary files (devtools/shots/tmp*.png, devtools/b0a-d.log). The windows-* and lights-* shots under devtools/shots/ are kept. Nothing outside my three files was edited, and no server or process was started or stopped."
+    }
+   },
+   {
+    "key": "v2:b0a606eec2e41f4d046428b525e3a993c6289a80d02a323e26bac7461b872399",
+    "result": {
+     "files": [
+      "site/src/room/whiteboard.js",
+      "site/src/wb/board.js",
+      "site/src/wb/map.js",
+      "site/src/wb/ink.js",
+      "site/src/wb/doodles.js (unchanged this session, part of the module)",
+      "devtools/shots/whiteboard-*.png (screenshots only)"
+     ],
+     "api": "ctx.room.whiteboard = {\n  group: THREE.Group,\n  board,                        // createBoard() instance from wb/board.js (canvases, hit test, strokes)\n  flip(): boolean,              // physical flip about the horizontal pivots, with overshoot; false if busy\n  showSide('A'|'B'): boolean,\n  setTool('black'|'red'|'blue'|'green'|'eraser'|null),\n  clear(): boolean,             // sweep-wipe the visitor's strokes on the current side; false if nothing to wipe\n  filter('live'|'open source'|'internal'|'prototype'|null),  // dim everything but one status\n  nudge(),                      // shove the stand, it rolls and settles\n  state: { side, tool, flipping, wiping, hover, reveal, filter, strokes: {A,B} },   // read-only getters\n  test: { drag(points[[u,v]...], tool?), uvOf(id), screenOf(id), screenOfPart(name), hover(id), ids(side), zing(on) }\n}\nwb/board.js: export { W, H, TOOLS, createBoard({projects, categories}) }\nwb/map.js: export { W, H, buildA, buildB, fitText, statusColor, LEGEND }\nwb/ink.js: stroke/fill/text element model + drawInk(g, els, reveal, pencil)\nKeyboard, only at station 'whiteboard' and never with the OS active or a modal open: F flip, E eraser, 1-4 markers.\nPersistence: localStorage keys office.wb.strokes.A and office.wb.strokes.B.",
+     "interactives": [
+      "wb-board: side A face. Hover a sticky for the readable card (id, status, full name, type); click a sticky to open ui.showProject(id); click a legend dot to filter by status; click the dashed '#106 in progress' slot for a toast; click the title-band flip prompt to flip; press and drag with a tool in hand to draw or erase",
+      "wb-board-back: side B face, same behaviour for the 36 day-job works",
+      "wb-knob-left / wb-knob-right: pivot knobs, click to flip the board",
+      "wb-flipnote: yellow 'flip me' note on the right post, click to flip",
+      "wb-marker-black / wb-marker-red / wb-marker-blue / wb-marker-green: click to grab that colour (it lifts out and then follows the pointer over the board); click again to put it back",
+      "wb-cap-black / wb-cap-red / wb-cap-blue / wb-cap-green: the cap left in the tray, same action as its marker so a lifted marker can be put back",
+      "wb-eraser: click for erase mode (erases strokes only, never the map); double-click within 480 ms wipes all strokes on that side with a sweep",
+      "wb-eraser-pad: invisible pad at the eraser's rest spot so the second click of a double-click still lands after the eraser has lifted",
+      "wb-stand: click to shove the stand; it rolls on its casters and settles",
+      "wb-cloth: microfibre cloth on the tray, click to fluff it"
+     ],
+     "verified": [
+      "node --check passes on all five files; no ERR lines in any run of the final set; no console logging or TODOs left in the module",
+      "Station pose p=0.365, 1440x900: sticky names readable, corner attention flicks, doodles and arrows. devtools/shots/whiteboard-final-station.png",
+      "Across the room p=0.235 (pencil under-drawing, headings not yet inked): devtools/shots/whiteboard-final-room.png",
+      "Mid-reveal p=0.3: devtools/shots/whiteboard-final-p30.png (also whiteboard-r5-p305.png, whiteboard-r5-p325.png)",
+      "Close poses derived from L.WHITEBOARD: devtools/shots/whiteboard-final-close.png, whiteboard-r6-closeA-tl.png, whiteboard-r6-closeA-tr.png, whiteboard-r6-closeB.png, whiteboard-r6-closeB-bot.png",
+      "Hover card with a real pointer (--move 723,466 returned hover CK-036): devtools/shots/whiteboard-r4-hover.png; pointermove at the sticky's live screen position: devtools/shots/whiteboard-final-hover.png (card now rides above the HUD caption); side B hover: devtools/shots/whiteboard-final-sideB-hover.png",
+      "Real click on a sticky opens the project modal (__ui.modalOpen true): devtools/shots/whiteboard-final-click.png, whiteboard-r4-click.png",
+      "Real click on the red marker then move over the board: marker follows the pointer (tool 'red'): devtools/shots/whiteboard-r4-hold.png; with a card showing: whiteboard-r5-hold-hover.png",
+      "Stroke through a synthetic pointerdown/move/up drag (the real interact path), stroke count 1: devtools/shots/whiteboard-r4-drag.png",
+      "Strokes and erase through api.test.drag (same begin/move/end path): red wave, closed blue loop, eraser bite, counts 1/2/3: devtools/shots/whiteboard-final-draw.png",
+      "Real double-click on the eraser wipes: wiping true mid-sweep (whiteboard-r4-wipe.png), then strokes {A:0,B:0}, storage emptied, toast shown: devtools/shots/whiteboard-final-wipe.png, whiteboard-final-wiped.png",
+      "Persistence: one stroke per side, location.reload(), counts came back {A:1,B:1}: devtools/shots/whiteboard-final-persist.png",
+      "Flip: api.flip() mid-turn devtools/shots/whiteboard-final-flipmid.png; real click on the right knob gave side B, key F gave side A (whiteboard-r5-knob.png)",
+      "Side B at the station, 36 stickies on B and 69 on A (test.ids lengths): devtools/shots/whiteboard-final-sideB.png",
+      "Legend filter by real click (returned 'open source', 31 counted in the toast) whiteboard-r4-filter.png; api.filter('live') returned 14: devtools/shots/whiteboard-final-filter.png",
+      "Keyboard 2/E/E/4/4/F and interact.click on wb-knob-left, wb-cap-blue, wb-marker-blue, wb-eraser, wb-eraser-pad, wb-stand, wb-cloth, wb-flipnote, wb-board-back all returned true with no errors: devtools/shots/whiteboard-final-keys.png; '#106' slot toast confirmed (whiteboard-r5-misc.png)",
+      "Synthetic touch events: swipe with no tool draws nothing, tap on a marker grabs it and shows the one-time touch hint, drag with the marker draws one stroke, tap on a sticky opens the modal: devtools/shots/whiteboard-final-touch.png, whiteboard-r6-touch.png",
+      "All room modules loaded at p=0.365, 17 wb ids registered, no ERR: devtools/shots/whiteboard-final-full-station.png",
+      "New geometry close-ups: casters and feet whiteboard-r5-feet.png, draped cloth and tray whiteboard-r5-cloth.png",
+      "Reveal re-render timed at about 0.95 ms per step (was about 7.2 ms before the cached still layer)"
+     ],
+     "unfinished": [
+      "Touch is only simulated with synthetic PointerEvents in headless Chrome; never tried on a real phone or tablet. The canvas has touch-action: pan-y (base.css), so a vertical touch stroke with a marker in hand depends on Lenis blocking the pan while stopped. Untested.",
+      "Sounds (marker scribble, uncap, flip, wipe, zing, card, filter) are wired and throw no errors but were not listened to; the shot tool is headless.",
+      "Per-frame cost was not profiled on a mid laptop. Only the reveal re-render was timed.",
+      "Storyboard panels 1, 4, 5, 6 and site/assets/img/fortuity-office.jpg were not viewed; the look was matched against panels 2 and 3 only.",
+      "api.test hooks ship in the module (used by the screenshot tool). Remove if the lead does not want test hooks in production."
+     ],
+     "coreGaps": [
+      "HUD caption overlaps the board: the 'The whiteboard' caption (index.html cap-right, shown p 0.325 to 0.41) covers the board's bottom-right corner at the station. Worked around locally: nothing important is drawn in that corner on either side, and hover cards on the right side ride higher. Moving the caption or shortening its range would be the real fix.",
+      "interact has no double-click event. The eraser double-click is a 480 ms timer in my onClick, plus an invisible pad mesh (wb-eraser-pad) because the eraser moves after the first click.",
+      "interact.onUp always emits scroll:hold false, even for presses that never took a hold, so the hold counter relies on clamping at zero. My touch-swipe path (a finger with no marker hands its hold back in onDown so the page can scroll) leans on the same clamp. It is balanced when nothing else holds the scroll; a modal lock cannot coincide because the modal blocks pointer input.",
+      "The board faces use unlit T.flat so text stays legible; they do not react to room lighting or the night mode other modules may apply."
+     ],
+     "notes": "The module is finished and working: both sides carry all 105 works (69 on A, 36 on B), and every interaction in the brief was exercised with no errors. This session ran look-and-fix rounds r3 to r6 plus a final set, on top of r1 and r2 from the earlier run.\n\nChanges this session:\n- Larger sticky lettering with camelCase and soft-hyphen breaks; smallest side A name is 30 px on the 2048 canvas, none below 34 on side B.\n- Side B regrouped into a three-row flow with margin notes; it inks itself in the first time it is flipped into view.\n- Pencil under-drawing before the ink reveal, so the board reads from across the room at p=0.235.\n- Status legend dots filter the stickies; a dashed '#106 in progress' slot replaces the note that sat under the caption.\n- The held marker follows the pointer; caps are clickable so a marker can be put back.\n- Chunkier casters, draped cloth with idle sway, corner attention flicks (in at p 0.318, out at 0.405).\n\nBugs found and fixed while testing:\n- A stroke that closed exactly on its start point was simplified down to nothing (line distance against a zero-length chord). It now uses segment distance; a closed loop survives and persists.\n- The sticky hit test allocated an object per call on hover. It now returns a prebuilt one.\n- The cloth's click tween fought its idle sway. The two are now summed.\n\nThings the lead should know:\n- Screen coordinates of stickies drift a few pixels with the rail camera's idle sway, so fixed --move/--click coordinates can land in a gap. test.screenOf(id) gives the live position.\n- Privacy: all sticky text comes from site/data/projects.js; the only added copy is short margin notes in Chad's voice, and the only named character is Tuity (fictional pawn).\n- I edited nothing outside site/src/room/whiteboard.js and site/src/wb/."
+    }
+   },
+   {
+    "key": "v2:4ac11c7377644550748c221810d3e1428db490d26755557f647b99109cffed6e",
+    "result": {
+     "files": [
+      "site/src/os/kernel.js",
+      "site/src/os/wm.js",
+      "site/src/os/shell-ui.js",
+      "site/src/os/dialogs.js",
+      "site/src/os/icons.js",
+      "site/src/os/settings.js",
+      "site/src/os/sounds.js",
+      "site/styles/win95.css",
+      "site/src/os/apps/display.js",
+      "site/src/os/apps/sound.js",
+      "site/src/os/apps/controlpanel.js",
+      "site/src/os/apps/about.js",
+      "site/src/os/apps/welcome.js",
+      "site/src/os/apps/taskman.js",
+      "site/src/os/apps/run.js",
+      "site/dev/os.html",
+      "devtools/shots/os-r1-*.png … os-r5-*.png (look-and-fix rounds)",
+      "devtools/shots/os-final-01-post.png … os-final-15-desktop.png (final set)"
+     ],
+     "api": "kernel.js: export async mount(ctx) -> os (also window.__os). Tolerates ctx.engine/room/scroll/gsap undefined.\nos.state 'off'|'post'|'splash'|'desktop'|'shuttingdown'|'safe'; os.power(on,{fast}); os.shutdown(); os.restart({dos}); os.bsod(message?) -> Promise (desktop only; any key/click dismisses)\nos.on(evt,fn)->off / os.emit: 'state','boot','desktop','shutdown','app:register','app:launch','resolution','screensaver'\nos.width/height; os.resolutions; os.setResolution(w,h) (emits 'resolution' + bus 'os:resolution' + window resize)\nos.toLocal(e)->{x,y} (exact under matrix3d); os.localRect(el); os.workArea()->{x,y,w,h}; os.idleMs(); os.assetUrl(rel)\nos.registerApp(def) (contract fields + extras: single, onRelaunch(args,win), applet:{name,icon,tip,args}, desktop:{label,icon,order,args}, startMenu path, exe, fileTypes)\nos.launch(id,args)->win|null; os.open(path); os.run(cmdline)->bool (exe names, aliases, URLs, paths, work name/id/slug/dos, builtins bsod|shutdown|restart); os.openProject(id); os.findProject(q); os.clipboard\nos.fs, os.icons, os.settings, os.sound, os.menu, os.wm, os.dialog, os.shell, os.ui, os.screensaver\nwm.js: os.wm.create(opts)->win {id,appId,title,x,y,w,h,state,closed,el,body,parent,modal, setTitle,setIcon,setStatus,setMenubar,focus,flash,move,resize,setBounds,center,maximize,restore,minimize,close({force}),systemMenu,on(evt,fn)}; create extras: width/height:'auto', center, escClose, dim, maximized, statusbar, menubar, modal/parent\nos.wm.windows, .active, byApp(id), byId(id), closeAll(), blur(), focus(win), reflow(), minimizeAll(), cascade(), tile(dir), cycle(), handleKey(e), on('add'|'remove'|'change'|'active')\nos.menu.popup(items,x,y,opts) / fromEvent(e,items) / close() / isOpen() / handleKey(e); items {label,icon,onClick,items|()=>items,checked,radio,disabled,shortcut,separator}\ndialogs.js: os.dialog.box({title,text,content,icon,buttons,defaultButton,parent,width,sound,cancel}) / alert / confirm / prompt -> Promise\nshell-ui.js: os.ui.button/check/radio/select/slider/spin/group/tabs/list(items,{value,onSelect,onOpen})/reveal(row,box); data-tip tooltips; .w95-tabs auto switching; .w95-splitter\nos.shell.{refresh,toggleStart,closePopups,tray.add,applets,wallpapers,wallpaperUrl,applyWallpaper,patterns,shutdownDialog,taskbarProperties,findWorks(query),dateTime,taskRect,reflow}\nicons.js: os.icons.url(name,size)/img/register/forEntry/project/has/names/canvas; exports ditherCanvas, drawPawn, drawWordmark, splashArt, logoArt, wallpaperArt, monitorArt, initialsOf\nsettings.js: os.settings.get/set/reset/on/all; exports DEFAULTS, SCHEMES, applyScheme(el,nameOrColors)\nsounds.js: os.sound.play(name), volume/muted/system/systemMuted, setVolume/setMuted/toggleMuted/setSystem/setSystemMuted, names, schemes, on(fn)\napps/display.js: os.screensaver {savers, active, register(def{id,name,make(w,h,env)->draw(c,dt,t)}), preview(canvas,id)->stop, start(id?), stop()}\napps/about.js: export summarize(ctx); apps/welcome.js: export buildTips(os,ctx)\ndev page: site/dev/os.html?slow &run=<cmd> &res=WxH &off &scale=1 &tilt &osapps=core[,ids]; globals __os, __ctx, __bus",
+     "interactives": [
+      "App display (DISPLAY.EXE, alias desk.cpl): Display Properties with Background / Screen Saver / Appearance / Settings tabs; launch({tab})",
+      "App sound (SNDVOL.EXE, alias mmsys.cpl): Volume Control mixer (Master <-> ctx.audio, System sounds) plus Sounds tab with event preview and scheme select",
+      "App controlpanel (CONTROL.EXE, alias control): lists every app with applet meta plus shell applets (Date/Time, Taskbar, Find a Work, Programs)",
+      "App about (SYSINFO.EXE, aliases winver/sysinfo): System Properties with General, Performance (Run Diagnostics), Chad (blurb and category bars computed from ctx.DB)",
+      "App welcome (WELCOME.EXE, alias help): Did-you-know tips from ctx.PROJECTS with Open This Work / Next Tip / Find a Work / About Chad / Close and the show-next-time checkbox",
+      "App taskman (TASKMAN.EXE, alias taskmgr; Ctrl+Alt+Del or Ctrl+Shift+Esc): Close Program list with End Task / Shut Down / Cancel; pressing Ctrl+Alt+Del again restarts",
+      "App run (RUN.EXE): Run dialog with history dropdown; calls os.run and shows an error box on failure",
+      "Run commands: bsod [message] (crash screen), shutdown (dialog), restart | reboot, any exe/app id/alias, URL, fs path, or a work's name/id/slug",
+      "Start button / Ctrl+Esc / Meta: Start menu with Programs (app startMenu paths + Chad's Works -> 10 categories -> all 105 works), Documents, Settings, Find, Help, Run..., Shut Down...",
+      "Taskbar: task button per window (click to focus/minimise/restore), tray speaker (volume popup with slider and Mute), clock with date tooltip (double-click opens Date/Time)",
+      "Desktop: icons from app desktop entries and C:\\Chadows\\Desktop; click, marquee select, drag to reposition (persisted), double-click to open; right-click menu Arrange Icons / Line up Icons / Refresh / New / Properties; icon right-click Open / Properties",
+      "Window chrome: title drag, 8-way resize, min / max / close buttons, title double-click maximise, title right-click system menu, Alt+F4, Alt+Tab, Alt+mnemonic menubar, Enter default button, Esc cancel",
+      "Shut Down dialog: Shut down / Restart / Restart in Chad-DOS mode (third option only when a terminal app is installed)",
+      "Screen savers: none, pawns (Golden Pawns), starfield (Warp Commute), wordmark (Bouncing Wordmark), works (Works Marquee); start after display.screensaverWait minutes idle, any input dismisses",
+      "Bus: pc:power-button (off/safe -> boot, desktop -> shutdown), os:open-project (boots if needed then opens the work), os:state / os:resolution emitted",
+      "Off screen and safe-to-turn-off screen: click to power back on"
+     ],
+     "verified": [
+      "Boot with ?slow at several waits: POST (memory count, drive detection, gnome/coffee jokes), splash with animated strip, first-boot desktop with Welcome dialog -- devtools/shots/os-final-01-post.png, os-final-02-splash.png, os-final-03-first-boot.png, os-r3-boot-1..7.png",
+      "Fast boot path and power state machine via bus: ?off, pc:power-button boot and shutdown, os:open-project boots then opens CK-005, power(false) then power(true,{fast:true}) emits off -> desktop (EVAL output; os-r5-off.png)",
+      "Start menu cascade with hover submenus: Programs -> Chad's Works -> category -> works; the 36-item Fortuity list scrolls with hover arrows at 800x600 and 640x480 and the last item is reachable -- os-final-04-start-works.png, os-r2-start-works.png, os-r2-start-works2.png, os-r3-640-works.png; Documents/Settings/Find submenus and arrow-key navigation -- os-r5-start-*.png",
+      "Test window created with __os.wm.create and driven by real mouse events: title drag (120,80 -> 320,200), SE-corner and W-edge resize, maximise (0,0,800,572), restore, title double-click, minimise, taskbar restore, menubar, system menu, Alt+F4 close -- os-r3-win-*.png",
+      "Display Properties all four tabs -- os-final-05..08-display-*.png; wallpaper and pattern apply (office, film, pawns, blueprint, tile/stretch) -- os-r4-bg-*.png, os-r4-wp-*.png",
+      "Brightness, contrast and gamma sliders dragged with the mouse: .os-screen filter became brightness(0.69), contrast(1.43), then the SVG gamma filter (exponent 0.556 and 1.887); Cancel reverted to none -- os-r3-bright-low.png, os-r3-contrast-high.png, os-r3-gamma-high.png, os-r3-gamma-low.png",
+      "Resolution switching through the Desktop area slider: 1024x768 kept with Enter, 640x480 auto-reverted after the 12 s countdown, 'resolution' event fired each time; ?res=640x480 and ?res=1024x768 load correctly -- os-r3-res-*.png, os-r3-640-*.png",
+      "Screen savers: each of the four run full-screen and dismissed by key, mouse move, click and Esc; idle watchdog started one after a simulated 61 s idle; Preview button starts one -- os-r3-saver-*.png",
+      "Volume: tray popup slider and Mute change ctx.audio; ctx.audio.setVolume(0.33) updated os.sound/settings/tray icon; Volume Control fader drove ctx.audio to 0.87; Test button showed Now playing -- os-r3-vol-popup.png, os-r3-vol-muted.png, os-r3-sound-zoom.png, os-r3-sound-test.png",
+      "Shutdown flow: Start -> Shut Down -> Yes -> shutting-down screen -> safe screen -> click reboots; Restart in Chad-DOS mode with a stub terminal app launched it with {dos:true} maximised -- os-r3-shutdown-*.png, os-r3-restart-dos.png",
+      "BSOD: os.run('bsod') and os.bsod(custom message), dismissed by key and by click, state stays desktop -- os-r3-bsod.png, os-r3-bsod-custom.png",
+      "Pointer maths under matrix3d (?tilt): window drag tracked the cursor and a right-click menu opened exactly at os.toLocal's coordinates -- os-r3-tilt.png, os-r3-tilt-menu.png",
+      "Desktop icons with four stub apps and two fs entries: select, marquee (4 selected), drag persisted to desktop.iconPositions, context menus, double-click open, .lnk with projectId opened the work -- os-r3-desk-*.png",
+      "Dialogs and keyboard: confirm/prompt/alert, modal child blocking its parent, Ctrl+Esc, Alt+Tab, Ctrl+Alt+Del (second press restarts), Run with app name, work name, history dropdown, unknown command error -- os-r4-confirm.png, os-r4-prompt.png, os-r4-modal.png, os-r4-taskman.png, os-r4-run-history.png, os-r2-run-error.png",
+      "Colour schemes applied from Appearance: Midnight Shift, High Contrast Black, Gas Station Nachos -- os-final-09-high-contrast.png, os-final-10-midnight.png, os-r4-scheme-nachos.png",
+      "Control Panel applets (Date/Time, Programs, Taskbar), Taskbar Properties (auto hide, small Start icons, hide clock), System Properties tabs, Welcome tips (Next Tip, Open This Work, checkbox writes welcome.showOnStartup) -- os-r4-datetime.png, os-r4-programs.png, os-r5-start-small.png, os-final-11-apps.png, os-final-12-about.png, os-r4-welcome-tip3.png",
+      "Real site: OS pinned on the CRT at ?go&p=0.99 (os-active true, Display Properties opened via eval) and visible on the monitor at ?go&p=0.88 -- os-r4-site-099.png, os-r4-site-088.png",
+      "node --check passes on all 14 JS files; final screenshot set (os-final-01..15) on dev/os.html?osapps=core printed zero ERR and zero WARN lines"
+     ],
+     "unfinished": [
+      "Sound is not verified by ear: headless runs are muted, so I only confirmed the synth calls run without errors and the volume/mute values propagate.",
+      "Integration with the other builders' apps is untested because none exist yet (explorer, notepad, project, terminal, browser, filedialogs, projectfs all 404). Chad-DOS restart was tested with a stub terminal; works open through the ctx.ui.showProject fallback; Display 'Browse...' and Run 'Browse...' only appear when os.dialog.openFile exists and were never exercised.",
+      "On the real site I only launched windows via --eval at p=0.99; I did not drive real mouse clicks through the pinned CRT there. The ?tilt dev-page test is my evidence for matrix3d pointer maths.",
+      "Not exercised this session: desktop icon rename/delete/properties, each Arrange Icons / New / Refresh item (menus were opened and seen), 256/16-colour palette option, screen saver 'Settings...' button, sound scheme switch, Control Panel Details view, wm.tile.",
+      "Only tested in headless Chrome. Firefox/Safari rendering of the vertical sliders, custom scrollbars and font smoothing is unverified.",
+      "Frame cost of the screen savers and CRT overlay was not profiled.",
+      "With only core apps installed the desktop has no icons (core apps declare no desktop entries); it relies on the other builders' apps and C:\\Chadows\\Desktop shortcuts.",
+      "I did not read toon.js, engine.js, interact.js, scroll.js in full or storyboard panels 1-4; the OS does not depend on them."
+     ],
+     "coreGaps": [
+      "Missing optional modules log console errors that JS cannot suppress: the contract's APP_MODULES loader imports every listed module, and Chrome prints 'Failed to load resource: 404' for each absent one. On the real site today that is 17 ERR lines (12 apps, projectfs.js, filedialogs.js, os-apps.css, os-terminal.css, os-games.css), none from os-core files. They disappear as the other builders land their files; use ?osapps=core to load only the core apps.",
+      "devtools/shot.mjs has no drag, right-click or mid-sequence screenshot, so I used a scratch Playwright driver outside the repo (in the session scratchpad) for those tests; nothing in devtools/ was changed.",
+      "ctx.ui.showProject is the only fallback for opening a work when the 'project' app is absent; the dev page stubs it with a small card."
+     ],
+     "notes": "The core of Chadows 95 is built and working on the dev page and on the CRT in the real site; five look-and-fix rounds were done.\n\nThings the lead should know:\n- kernel.js, wm.js, shell-ui.js, dialogs.js, icons.js, settings.js and sounds.js already existed from an interrupted earlier run of this task. I adopted and extended them rather than rewriting.\n- Fixes this session: Display Properties auto-width (tabs now a grid), splash wordmark clipping, a canvas readback warning, vertical slider thumb centring, tall submenus that would bury their parent now scroll instead of wrapping, windows are pulled back on-screen after a resolution drop, dither made legible in dark schemes, dev page favicon 404.\n- Additions beyond the contract: os.run builtins (bsod, shutdown, restart), os.ui.list and os.ui.reveal, os.screensaver.register, app def fields single / onRelaunch / applet, wm.create extras (width/height 'auto', center, escClose, dim, maximized), shell applets Date/Time, Taskbar, Find a Work, Programs.\n- Behaviours worth a decision: pc:power-button on the desktop shuts down immediately with no dialog; pressing Ctrl+Alt+Del while Close Program is open restarts; the Chad-DOS option is hidden unless a 'terminal' app is registered.\n- The About blurb says 'Chad Keith is the CITO at Fortuity'. That is inferred from the 'Fortuity CITO Systems & Workflows' category name, not a field in the data; all counts are computed from ctx.DB. Change the line in apps/about.js if the title is wrong.\n- Date/Time shows the visitor's own browser time zone (Intl), nothing from this machine.\n- kernel.js logs one console.info per missing optional module ('is not installed (skipped)'). It is deliberate, not debug output; remove it if you want a silent console.\n\nNotes for app authors:\n- Never use scrollIntoView inside the OS (it scrolls the page); use os.ui.reveal(row, box).\n- Use os.toLocal(e) / os.localRect(el) for all pointer maths; getBoundingClientRect is wrong under the CRT transform.\n- String content passed to wm.create gets no padding; wrap it in your own element.\n- Setting display.wallpaper directly does not change display.wallpaperMode; set both (tile art such as 'blueprint' needs mode 'tile').\n- Give an app applet:{name,icon,tip} to appear in Control Panel, desktop:{label,order} for a desktop icon, startMenu:'Programs/Folder' for the Start menu.\n- Colours must come from the --w95-* custom properties so schemes re-skin your app."
+    }
+   },
+   {
+    "key": "v2:52e28f6e94d7bed951af1d390fa99b2715110835e6ccfe28511b4be9e8c3f31b",
+    "result": {
+     "files": [
+      "site/src/os/apps/games.js",
+      "site/src/os/apps/calc.js",
+      "site/src/games/pix.js",
+      "site/src/games/fps-sim.js",
+      "site/src/games/fps-render.js",
+      "site/src/games/fps-game.js",
+      "site/src/games/shell.js",
+      "site/src/games/slopcop.js",
+      "site/src/games/kill9.js",
+      "site/src/games/bugsweeper.js",
+      "site/src/games/octotetris.js",
+      "site/styles/os-games.css",
+      "devtools/tests/fps-sim.test.mjs",
+      "devtools/tests/calc.test.mjs",
+      "devtools/shots/games-*.png (screenshots only)"
+     ],
+     "api": "OS app modules (kernel contract: export default install(os, ctx)):\n- site/src/os/apps/games.js -> registers icons slopcop, kill9, bugsweep, octotet and apps slopcop, kill9, bugsweep, octotet\n- site/src/os/apps/calc.js -> registers app calc; also exports createCalc() -> { state, display, value, press(key), enter(text) } (pure arithmetic, DOM-free)\n\nGame modules (site/src/games/):\n- fps-game.js: launchFps(os, ctx, episode) -> win\n- fps-sim.js: createSim(episode, {difficulty, seed}); exports MAPW, MAPH, ST, TYPE, EV\n- fps-render.js: createRenderer(...); exports W=320, H=200, VH=168\n- slopcop.js: export const episode (id 'slopcop', CK-019)\n- kill9.js: export const episode (id 'kill9', CK-051)\n- bugsweeper.js: launchBugsweeper(os, ctx) -> win\n- octotetris.js: launchOctoTetris(os, ctx) -> win\n- shell.js: store(os, ns), findProject(ctx, id), oneLiner(p, max), aboutBox(os, ctx, win, {title, icon, lines, projectId}), helpBox(os, win, title, rows, intro), gameMenubar(winGetter, opts), clock(sec)\n- pix.js: software-pixel helpers (rgb, text, textCenter, num, rect, frame, blit, art, wrap, ...)\n\nSettings namespaces (os.settings): slopcop.*, kill9.* (best time, difficulty, sound/music, minimap), bugsweep.best/wins/size/marks/sound, octotet.best/sound/ghost, calc.units/unit\n\nDev/test hooks, present only while the window is open: window.__slopcop, __kill9 ({win, sim, state, fps, start, go, resume, teleport, key, step, god, give, card, win, lose, map}), __bugsweep ({state, newGame, reveal, flag, chord, bugs, pause, solve, boom}), __octotet ({state, start, pause, hard, rotate, shift, soft, grid, set, check, settle, fillRow, fillCol, fillDiag, over}), __calc ({calc, press, display, units, unit})\n\nNode tests: node devtools/tests/fps-sim.test.mjs [slopcop|kill9] [--verbose]; node devtools/tests/calc.test.mjs",
+     "interactives": [
+      "App slopcop / SLOPCOP.EXE (desktop icon 'Slop Cop 3D', Start > Programs > Games): first-person raycaster themed on CK-019. Three difficulties, Verdict Stamp weapon, three enemy types plus boss, keycard-locked ART DEPT door, secret closet, three evidence artifacts (CK-001, CK-003, CK-005) that show a work card; win screen lists found works with buttons that call os.openProject",
+      "App kill9 / KILL9.EXE (desktop icon 'Kill -9', Start > Programs > Games): darker second episode on the same engine themed on CK-051. Projectile 'Revoker', three grant terminals to flip, admin badge and locked Identity Vault, countdown change window, boss 'The Retainer', findings CK-050, CK-052, CK-084, exit console in the NOC",
+      "FPS controls (both episodes): W/S or Up/Down move, Left/Right or Q/E turn, A/D strafe, Space or Ctrl fire, E or Enter use/open, M minimap, Esc or P pause, click the view for pointer-lock mouse look; arrows/Enter/mouse on in-game menus",
+      "FPS menus: Game > New (F2), Pause, Options (difficulty, sound, music, minimap), Exit; Help > How to Play (F1), About (names the related work and opens it)",
+      "App bugsweep / BUGSWEEP.EXE (Start > Programs > Games): Bugsweeper. Left click opens, right click cycles SHIP IT flag (and optional ? mark), clicking a satisfied number / middle click / both buttons chords, duck button starts a new game; keyboard cursor with arrows, Space/Enter open, F flag, P pause, F2 new, F1 help. Game menu: New, Pause, Intern/Senior/Staff sizes, Best Times, Options (Sound, Question Marks), Exit. Win dialog reveals a random work with Open the Work / Play Again / Close",
+      "App octotet / OCTOTET.EXE (Start > Programs > Games): OctoTetris (CK-104). Pieces enter from N, E, S, W in turn; arrow toward centre soft-drops, away rotates, perpendicular slides; Space hard drop, Z/X/R rotate, P/Esc pause, F2 new, F1 help. Title card explains the rules; game-over card has Play Again and Open the Work. Game menu: New, Pause, Rules (Title Screen), Options (Sound, Ghost Piece, Reset Best Score), Exit; Help: How to Play, About",
+      "App calc / CALC.EXE (Start > Programs > Accessories): standard calculator. Buttons 0-9 . + - * / = Back CE C MC MR MS M+ sqrt % 1/x +/-; keyboard digits and operators, Enter, Backspace, Esc, Delete, @, R, F9, Ctrl+L/R/M/P memory, Ctrl+C/V copy and paste. Edit menu: Copy, Paste. View menu: Standard / Chad Units. Chad Units panel converts the display into ConversaTraits (152,487 lines), MSP-months ($9,000), Atlas test suites (464 tests), Fleet sieges (5,200 attackers), Whole PCs (work count) with an Open the Work button. Help: Keyboard, About (opens CK-001)"
+     ],
+     "verified": [
+      "Syntax: node --check passes on all 11 JS files I wrote plus both test files; grep finds no WIP/TODO/console.log/debugger in them",
+      "Clean-load scan: all five apps launched one at a time on the full dev OS (dev/os.html?run=<id>) with zero ERR lines (devtools/shots/games-final-<id>-clean.png)",
+      "Registration: on the full OS all five app ids exist and all five launch by exe name via __os.run (devtools/shots/games-final-all.png, viewed); desktop icons Slop Cop 3D and Kill -9 visible (games-desktop.png, viewed); Start > Programs > Games lists Slop Cop 3D, Bugsweeper, Kill -9: MSP Exit, OctoTetris and Accessories lists Calculator (read from the real menu DOM after real clicks; games-startmenu-games.png and games-startmenu-acc.png taken, not viewed)",
+      "Slop Cop headless sim test (node devtools/tests/fps-sim.test.mjs slopcop): ALL PASSED; level static checks, bot wins on INTERN and SENIOR in about 2 min 15 s with 3/3 artifacts, deterministic replay",
+      "Slop Cop screenshots viewed: title, lobby, cubicles, print room, studio, boss room, firing and corpse, auto-opening door, artifact card, pause menu via real Enter/Esc/Arrow keys, win screen with open-work buttons, secret door opening, locked-door message, Game menu dropdown by real click (auto-pauses), About dialog with CK-019 tile. Final set viewed: games-final-slopcop-combat.png, -door.png, -studio.png, -win.png, plus title in games-final-all.png",
+      "Slop Cop cost: 0.71 ms per rendered frame and 0.016 ms per sim step measured in headless Chromium (games-perf.png eval); 54 fps reported while running inside the real site page at ?go&p=0.95 (games-mainsite.png, which shows the CRT still on the Chadows boot screen, so the game itself was not seen on the 3D CRT)",
+      "Kill -9 headless sim test: ALL PASSED; bot wins on all three difficulties in 148-175 s with 3/3 findings and time to spare",
+      "Kill -9 screenshots viewed: title (logo fix confirmed), NOC, spine, rack aisles, vault, boss room and fight, exit-denied message, switch flip with HUD grant box, timeout lose screen, help screen, finding card with the long name fitting (games-final-kill9-card.png), win screen with full work names after the truncation fix (games-final-kill9-win.png), games-final-kill9-aisles.png",
+      "Bugsweeper screenshots viewed: play, lost, won, Staff 30x16 board, real mouse click opening 36 cells with timer running, Game menu, pause veil (games-bs2-pause.png). Real 'p' key pauses. Win dialog viewed (games-final-bugsweep-won.png before the mnemonic tweak) and pressing real Enter on it opened the random work in the Works Viewer (games-final-bugsweep-open.png, viewed)",
+      "OctoTetris: title rules card viewed; real keys Enter, arrows, Space and p exercised (state changed as expected, phase 'pause' on p); grid dump after six hard drops confirms pieces enter from N, E, S, W in turn and stop at the centre axis; forced clear of a row, a column, both diagonals and a second row returned lines 5, score 8100 with the x16 banner (games-ot1-clear.png viewed); mid-game board (games-ot2-keys.png, games-final-octotet-play.png) and game-over card (games-final-octotet-over.png) viewed",
+      "Calculator: node devtools/tests/calc.test.mjs passes 37 arithmetic cases (chained ops, repeat equals, percent, sqrt, 1/x, memory, divide-by-zero and recovery, 15-digit limit, 0.1+0.2). In the browser: real key input (9000*12 Enter -> 108000., 5/0 -> 'Cannot divide by zero.', Esc then 8/4 Enter -> 2.), real mouse clicks 7 + 2 = -> 9., View menu opens with Standard / Chad Units, Chad Units shows '= 12 MSP-months' and '= 3 ConversaTraits' (games-calc1.png and games-final-calc.png viewed)"
+     ],
+     "unfinished": [
+      "Sound and music were never heard: everything is synthesised through ctx.audio and runs without errors, but the headless tool cannot confirm how it sounds or that levels are balanced",
+      "No full human playthrough of either shooter. Level completability is proven by the bot and the screens were checked by teleporting; the '3-5 fun minutes' claim rests on that. The Slop Cop bot dies on ART DIRECTOR (hardest difficulty is not proven winnable; the test does not assert it)",
+      "Pointer-lock mouse look is implemented but not exercised (headless cannot grant pointer lock)",
+      "Bugsweeper: right-click flagging and chording were tested only through the test hook, not with real right/middle/both-button mouse events",
+      "OctoTetris got two look-and-fix rounds, not four. A scripted random-ish player still reaches game over after about 20 pieces without clearing a line, so difficulty for a real player is untuned. The pause overlay, Game/Help menus, How to Play and About dialogs were not screenshotted for this game (pause state was confirmed by eval only). The last edit (spawn tries the rest of the entry edge before game over) was exercised but not separately viewed",
+      "Calculator: Copy/Paste against the real system clipboard, the Help > Keyboard dialog, the About dialog, and changing the unit through a real dropdown selection were not exercised (unit change tested via hook). The Standard view shot (games-calc3-std.png) was taken but not viewed",
+      "Not viewed after their last related edit: Slop Cop help screen (the same layout was viewed in Kill -9), games-final-slopcop-dead.png, games-final-slopcop-title/lobby.png individually, games-final-kill9-exchange.png, games-final-bugsweep-senior.png, the Bugsweeper Best Times and How to Play dialogs, and the re-shot win dialog after removing button mnemonics",
+      "The games were only viewed on dev/os.html. Inside the real site I confirmed Slop Cop launches and runs at 54 fps, but did not see it on the 3D CRT",
+      "I did not read core/layout.js, toon.js, interact.js, scroll.js, engine.js, main.js or the storyboard panels; none are used by these OS apps, but I cannot vouch for anything that depends on them",
+      "window.__slopcop / __kill9 / __bugsweep / __octotet / __calc test hooks ship in the code (set while the window is open). Remove them if hooks on window are unwanted",
+      "devtools/tests/shell.test.mjs exists in the tests folder but is not mine"
+     ],
+     "coreGaps": [
+      "Only keydown is routed to win.on('key'); there is no keyup routing. The shooters add their own keyup listener on window (and clear held keys on blur) to track held movement keys",
+      "Menu items take `action`, not the `onClick` the OS brief mentioned; I followed the code (wm.js) rather than the brief",
+      "Dialog and button mnemonics render with a visible gap ('O pen the Work') because .w95-btn is an inline-flex with gap and the underlined <u> becomes its own flex item. I removed the & mnemonics from my dialog buttons instead of touching win95.css; other apps' buttons with mnemonics will show the same gap",
+      "Ctrl is a fire key as specified, but Ctrl+W while held with forward closes the browser tab and the OS cannot prevent it; Space is documented as the primary fire key in both games' help",
+      "os.wm.create has no 'size to content' option; Bugsweeper and Calculator measure their root against win.body and call win.resize after the first layout",
+      "devtools/shot.mjs --eval accepts a single expression only, and under Git Bash a bare '/' passed to --key is rewritten to a path (use MSYS_NO_PATHCONV=1). Tooling quirks, not site bugs",
+      "dev/os.html does not define __ui (the CLAUDE.md global list implies it); use __ctx.ui there"
+     ],
+     "notes": "All five priorities are built and load with zero ERR lines: Slop Cop 3D, Bugsweeper, Kill -9: MSP Exit, OctoTetris and the Calculator. The first three had four or more look-and-fix rounds; OctoTetris and the Calculator had two each, so they are the least polished. Nothing pre-existing was edited: every file listed is new, and all work stayed inside my lane (site/src/games/, apps/games.js, apps/calc.js, styles/os-games.css, devtools/tests, devtools/shots). Port 4173 was never touched and no processes were started or killed beyond the screenshot tool.\n\nLegal/privacy: all art is drawn in code and all sound synthesised; names, levels, enemies and HUDs are original. The only real-world data is from site/data/projects.js (CK-001, 003, 005, 019, 050, 051, 052, 059, 084, 104 plus the random work in Bugsweeper). No people are named.\n\nLast-minute fixes in this stretch: win-screen work names no longer truncate at 30 characters (fps-game.js), OctoTetris spawn tries the whole entry edge before declaring game over, mnemonic gaps removed from my dialog buttons, calculator MR/15-digit behaviour corrected by the Node test.\n\nKey paths: C:/Users/ChadKeith/Chad-Maxing/site/src/os/apps/games.js, C:/Users/ChadKeith/Chad-Maxing/site/src/os/apps/calc.js, C:/Users/ChadKeith/Chad-Maxing/site/src/games/, C:/Users/ChadKeith/Chad-Maxing/site/styles/os-games.css, C:/Users/ChadKeith/Chad-Maxing/devtools/tests/fps-sim.test.mjs, C:/Users/ChadKeith/Chad-Maxing/devtools/tests/calc.test.mjs, screenshots in C:/Users/ChadKeith/Chad-Maxing/devtools/shots/games-final-*.png."
+    }
+   }
+  ]
+ },
+ "roomqa": {
+  "launched": [
+   null
+  ],
+  "results": []
+ }
+}

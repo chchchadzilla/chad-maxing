@@ -1,0 +1,1 @@
+{ "name": "office-devtools", "private": true, "type": "module", "description": "Dev-only helpers (static server + headless screenshots). Not part of the deployed site.", "dependencies": { "playwright-core": "^1.50.0" } }

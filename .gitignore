@@ -1,0 +1,9 @@
+node_modules/
+devtools/shots/
+devtools/serve.log
+*.docx
+*.xlsx
+20230829_010127.jpg
+1778750656446.jpg
+*.local.md
+.wrangler/

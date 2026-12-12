@@ -1,0 +1,57 @@
+/* Chadows 95 - Chad-DOS Prompt (apps/terminal.js + shell/console.js). Everything is scoped under .os-root. */
+
+/* VT323 draws ~ as a tiny raised squiggle that reads as a superscript N, and a DOS prompt is full of PROGRA~1.
+   Borrow just that one glyph from a system monospace (0.6em advance, scaled to VT323's 0.4em cell). */
+@font-face { font-family: 'os-term-tilde'; src: local('Courier New Bold'), local('CourierNewPS-BoldMT'), local('Courier New'), local('Liberation Mono Bold'), local('Liberation Mono'), local('Courier'); unicode-range: U+7E; size-adjust: 66.667%; }
+
+.os-root .term-app { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--w95-face); }
+.os-root .term-toolbar { gap: 1px; }
+.os-root .term-toolbar .term-font { width: 78px; margin-right: 2px; }
+.os-root .term-toolbar .w95-tool img { image-rendering: pixelated; display: block; }
+.os-root .term-holder { flex: 1 1 auto; min-height: 0; position: relative; margin: 0 2px 2px; box-shadow: var(--w95-sunken, inset 1px 1px #808080, inset -1px -1px #fff); padding: 2px; background: #000; }
+
+.os-root .term-root {
+  --term-fg: #aaaaaa; --term-bg: #000000; --term-fs: 20px; --term-w: 640px;
+  position: absolute; inset: 2px; background: var(--term-bg); color: var(--term-fg);
+  font: var(--term-fs)/1 "os-term-tilde", var(--w95-mono); letter-spacing: 0; font-variant-ligatures: none; -webkit-font-smoothing: none; font-synthesis: none;
+  overflow: hidden;
+}
+.os-root .term-screen { position: absolute; left: 0; right: 0; top: 2px; bottom: calc(2px + var(--term-slack, 0px)); overflow-x: auto; overflow-y: scroll; cursor: text; padding: 0 0 0 5px; }
+.os-root .term-pad { width: var(--term-w); min-height: 100%; }
+.os-root .term-line, .os-root .term-live { white-space: pre-wrap; overflow-wrap: anywhere; min-height: var(--term-fs); line-height: var(--term-fs); width: var(--term-w); tab-size: 8; }
+.os-root .term-live[hidden] { display: none; }
+.os-root .term-out ::selection, .os-root .term-live ::selection { background: var(--term-fg); color: var(--term-bg); }
+.os-root .term-probe { position: absolute; left: -9999px; top: 0; font: 100px/1 var(--w95-mono); white-space: pre; visibility: hidden; pointer-events: none; }
+.os-root .term-ta { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; margin: 0; resize: none; overflow: hidden; pointer-events: none; font-size: 16px; background: transparent; color: transparent; caret-color: transparent; outline: none; }
+
+/* the cursor: an underline block in insert mode, a full block in overwrite mode, hollow when the window is not active */
+.os-root .term-in { white-space: pre-wrap; overflow-wrap: anywhere; }
+.os-root .term-cursor { display: inline-block; min-width: 1ch; white-space: pre; position: relative; }
+.os-root .term-cursor::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: var(--term-fg); animation: term-blink 1.06s steps(1, end) infinite; }
+.os-root .term-cursor.ovr::after { height: 100%; mix-blend-mode: difference; background: #aaaaaa; }
+.os-root .term-root.inactive .term-cursor::after { animation: none; background: transparent; box-shadow: inset 0 0 0 1px var(--term-fg); height: 100%; opacity: .7; }
+.os-root .term-root:not(.reading) .term-cursor { display: none; }
+@keyframes term-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .os-root .term-cursor::after { animation: none; } }
+
+/* the 16 DOS colours */
+.os-root .tf0 { color: #000000; } .os-root .tf1 { color: #0000aa; } .os-root .tf2 { color: #00aa00; } .os-root .tf3 { color: #00aaaa; }
+.os-root .tf4 { color: #aa0000; } .os-root .tf5 { color: #aa00aa; } .os-root .tf6 { color: #aa5500; } .os-root .tf7 { color: #aaaaaa; }
+.os-root .tf8 { color: #555555; } .os-root .tf9 { color: #5555ff; } .os-root .tf10 { color: #55ff55; } .os-root .tf11 { color: #55ffff; }
+.os-root .tf12 { color: #ff5555; } .os-root .tf13 { color: #ff55ff; } .os-root .tf14 { color: #ffff55; } .os-root .tf15 { color: #ffffff; }
+.os-root .tb0 { background: #000000; } .os-root .tb1 { background: #0000aa; } .os-root .tb2 { background: #00aa00; } .os-root .tb3 { background: #00aaaa; }
+.os-root .tb4 { background: #aa0000; } .os-root .tb5 { background: #aa00aa; } .os-root .tb6 { background: #aa5500; } .os-root .tb7 { background: #aaaaaa; }
+.os-root .tb8 { background: #555555; } .os-root .tb9 { background: #5555ff; } .os-root .tb10 { background: #55ff55; } .os-root .tb11 { background: #55ffff; }
+.os-root .tb12 { background: #ff5555; } .os-root .tb13 { background: #ff55ff; } .os-root .tb14 { background: #ffff55; } .os-root .tb15 { background: #ffffff; }
+.os-root .t-inv { background: var(--term-fg); color: var(--term-bg); }
+/* dim grey must stay readable on a coloured screen (COLOR 1F, COLOR 4E...) */
+.os-root .term-root .tf8 { color: color-mix(in srgb, var(--term-fg) 62%, var(--term-bg)); }
+
+/* full screen (Alt+Enter, or "Restart in Chad-DOS mode"): over the desktop and the taskbar, under the menus */
+.os-root .term-fs { position: absolute; inset: 0; z-index: 3; background: #000; }
+.os-root .term-fs[hidden] { display: none; }
+.os-root .term-fs .term-root { inset: 0; }
+.os-root .term-fs .term-screen { overflow-y: hidden; }
+.os-root .term-fs .term-pad { margin: 0 auto; }
+.os-root .term-fs-hint { position: absolute; right: 10px; top: 8px; padding: 2px 8px; background: #aaaaaa; color: #000; font: 16px/18px var(--w95-mono); pointer-events: none; transition: opacity .6s linear; }
+.os-root .term-fs-hint.gone { opacity: 0; }

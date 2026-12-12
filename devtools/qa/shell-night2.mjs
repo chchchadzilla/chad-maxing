@@ -1,0 +1,10 @@
+import { open } from './shell-lib.mjs';
+const tag = process.argv[2] || 'n2';
+const s = await open('?go&noos');
+await s.tod(23); await s.ev(`__office.bus.emit('lights:main', false)`); await s.sleep(2500);
+await s.p(0.235, 1500); await s.shot(`shell-${tag}-gold-p0235`);
+await s.ev(`__office.room.lights.setColor('#27e0c6')`); await s.sleep(500); await s.shot(`shell-${tag}-teal-p0235`);
+await s.p(0.57, 1500); await s.shot(`shell-${tag}-teal-p057`);
+await s.ev(`__office.room.lights.setColor('#8b5cff')`); await s.p(0.77, 1500); await s.shot(`shell-${tag}-purple-p077`);
+await s.ev(`__office.room.lights.setColor('#ffb547')`);
+await s.close();

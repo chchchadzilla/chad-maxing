@@ -1,0 +1,14 @@
+import { open } from './shell-lib.mjs';
+const s = await open('?go', { size: [1366, 800] }); const pg = s.page; await s.tod(13);
+await s.p(0.40, 2500); await s.ev(`__ui.showIndex()`); await pg.waitForTimeout(900); await s.shot('lead-index-desk');
+await pg.keyboard.type('shark'); await pg.waitForTimeout(500); console.log('filtered', await s.ev(`document.querySelector('.ix-count').textContent`));
+const b = await pg.evaluate(() => { const r = document.querySelector('.ix-list li button').getBoundingClientRect(); return [r.left + 30, r.top + r.height / 2]; });
+await pg.mouse.click(b[0], b[1]); await pg.waitForTimeout(900); console.log('card', await s.ev(`document.querySelector('.project-card h2')?.textContent`), 'accent', await s.ev(`getComputedStyle(document.querySelector('.project-card')).getPropertyValue('--accent')`));
+await s.shot('lead-index-card');
+await pg.keyboard.press('Escape'); await pg.waitForTimeout(400);
+await s.p(0.99, 11000);
+const w = await pg.evaluate(() => { const e = [...document.querySelectorAll('.w95-window.active button')].find((x) => /close/i.test(x.textContent)); if (!e) return null; const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); if (w) await pg.mouse.click(w[0], w[1]);
+const ic = await pg.evaluate(() => { const e = [...document.querySelectorAll('.os-icon')].find((x) => /Recycle/.test(x.textContent)); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + 14]; });
+await pg.mouse.click(ic[0], ic[1]); await pg.waitForTimeout(500);
+await s.shot('lead-index-pc', { x: 240, y: 60, width: 500, height: 380 });
+console.log('ERRS', s.errs.length); await s.close();

@@ -1,0 +1,11 @@
+import { openOs } from './lead-os-lib.mjs';
+const t = setTimeout(() => { console.log('TIMEOUT: page did not respond'); process.exit(2); }, 60000);
+const s = await openOs('');
+console.log('booted', await s.ev('__os.state'), 'errs', s.errs.length);
+const fsx = (js) => s.ev(`(() => { const fs = __os.fs; try { return (${js}); } catch (e) { return 'THROW ' + e.code + ' ' + e.message; } })()`);
+const D = 'C:\\\\My Documents';
+console.log('mkdir+write', await fsx(`(fs.mkdir('${D}\\\\Art'), fs.write('${D}\\\\Art\\\\notes.txt', 'hello'), 'ok')`));
+console.log('big', await fsx(`(fs.write('${D}\\\\Art\\\\pic0.bmp', '', { meta: { url: 'A'.repeat(170000) } }), 'ok')`));
+console.log('rename', await fsx(`fs.rename('${D}\\\\Art\\\\notes.txt', 'Notes.TXT')`));
+await s.ev('__os.fs.reset()');
+clearTimeout(t); await s.close();

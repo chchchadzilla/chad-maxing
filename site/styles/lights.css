@@ -1,0 +1,72 @@
+/* Mood-lighting control card (room/lights.js). Toon-card language: ink borders, offset shadows, a little wonk. */
+.led-card { --led: #ffb547; width: 292px; }
+.led-card > header b::before {
+  content: ""; display: inline-block; width: 13px; height: 13px; margin-right: 8px; vertical-align: -1px;
+  border-radius: 50%; background: var(--led); border: 2px solid var(--ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--led) 35%, transparent); transition: background .2s, box-shadow .2s;
+}
+.led-card.led-off > header b::before { background: #cfc6b2; box-shadow: none; }
+
+.led-panel { display: grid; gap: 9px; }
+.led-row { display: flex; gap: 7px; }
+.led-label { display: flex; justify-content: space-between; align-items: baseline; margin: 3px 0 -3px; font: 600 10px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; opacity: .62; }
+.led-pct { font: 400 16px/1 var(--hand); font-style: normal; letter-spacing: 0; text-transform: none; opacity: 1; }
+
+/* three chunky rocker switches */
+.led-switch {
+  all: unset; box-sizing: border-box; flex: 1 1 0; min-width: 0; cursor: pointer; display: grid; justify-items: center; gap: 6px;
+  padding: 8px 4px 7px; text-align: center; color: var(--ink); background: #fff8e8;
+  border: 2px solid var(--ink); border-radius: 12px 14px 11px 15px / 14px 11px 15px 12px; box-shadow: 2px 3px 0 var(--ink);
+  transition: transform .15s var(--ease-out), box-shadow .15s var(--ease-out), background .2s;
+}
+.led-switch span { font: 400 15.5px/1 var(--hand); white-space: nowrap; }
+.led-switch i { position: relative; display: block; width: 38px; height: 20px; border-radius: 999px; border: 2px solid var(--ink); background: #d9cfb8; transition: background .2s; }
+.led-switch i::after { content: ""; position: absolute; left: 1px; top: 1px; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); box-sizing: border-box; transition: transform .28s cubic-bezier(.3, 1.7, .5, 1); }
+.led-switch.on { background: #fff1c9; }
+.led-switch.on i { background: var(--led); }
+.led-switch.on i::after { transform: translateX(18px); }
+.led-switch:hover { transform: translate(-1px, -2px); box-shadow: 3px 5px 0 var(--ink); }
+.led-switch:active { transform: translate(2px, 3px); box-shadow: 0 0 0 var(--ink); }
+.led-switch:focus-visible, .led-swatch:focus-visible, .led-mode:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* swatches */
+.led-swatches { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; align-items: center; }
+.led-swatch, .led-pick {
+  all: unset; box-sizing: border-box; cursor: pointer; aspect-ratio: 1; width: 100%; border-radius: 50%;
+  background: var(--c); border: 2px solid var(--ink); box-shadow: 1px 2px 0 var(--ink);
+  transition: transform .18s cubic-bezier(.3, 1.7, .5, 1), box-shadow .15s;
+}
+.led-swatch:hover, .led-pick:hover { transform: translateY(-2px) scale(1.08); box-shadow: 2px 4px 0 var(--ink); }
+.led-swatch:active { transform: translate(1px, 2px) scale(.96); box-shadow: none; }
+.led-swatch.on { transform: scale(1.14); box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
+.led-pick { position: relative; overflow: hidden; background: conic-gradient(#ff4d3d, #ffb547, #5fe36a, #27e0c6, #3c8cff, #8b5cff, #ff4fb8, #ff4d3d); }
+.led-pick::after { content: "+"; position: absolute; inset: 0; display: grid; place-items: center; font: 700 15px/1 var(--sans); color: #fff; text-shadow: 0 1px 0 var(--ink), 1px 0 0 var(--ink), -1px 0 0 var(--ink), 0 -1px 0 var(--ink); pointer-events: none; }
+.led-custom { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); padding: 0; border: 0; opacity: 0; cursor: pointer; }
+
+/* brightness */
+.led-range { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; margin: 0; background: transparent; cursor: pointer; }
+.led-range::-webkit-slider-runnable-track { height: 10px; border-radius: 999px; border: 2px solid var(--ink); background: linear-gradient(90deg, #4a3a2a, var(--led)); }
+.led-range::-moz-range-track { height: 6px; border-radius: 999px; border: 2px solid var(--ink); background: linear-gradient(90deg, #4a3a2a, var(--led)); }
+.led-range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); box-shadow: 1px 2px 0 var(--ink); }
+.led-range::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); box-shadow: 1px 2px 0 var(--ink); }
+.led-range:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
+
+/* modes */
+.led-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.led-mode {
+  all: unset; box-sizing: border-box; cursor: pointer; text-align: center; padding: 7px 4px 6px; color: var(--ink); background: #fff8e8;
+  font: 400 17px/1 var(--hand); border: 2px solid var(--ink); border-radius: 10px 12px 10px 13px; box-shadow: 2px 3px 0 var(--ink);
+  transition: transform .15s var(--ease-out), box-shadow .15s var(--ease-out), background .15s, color .15s;
+}
+.led-mode:hover { transform: translate(-1px, -2px); box-shadow: 3px 5px 0 var(--ink); }
+.led-mode:active { transform: translate(2px, 3px); box-shadow: 0 0 0 var(--ink); }
+.led-mode.on { background: var(--ink); color: var(--paper); box-shadow: 2px 3px 0 rgba(58, 38, 24, .35); }
+.led-mode[data-m="rainbow"].on { background: linear-gradient(90deg, #d9483b, #f08a2c, #c9a21f, #3fa66a, #3b7de0, #8b5cff); color: #fff; text-shadow: 0 1px 0 rgba(0, 0, 0, .45); }
+.led-mode[data-m="fire"].on { background: linear-gradient(0deg, #d9483b, #f08a2c); color: #fff; text-shadow: 0 1px 0 rgba(0, 0, 0, .4); }
+.led-mode[data-m="party"].on { background: linear-gradient(90deg, #ff4fb8, #8b5cff, #27b8e0); color: #fff; text-shadow: 0 1px 0 rgba(0, 0, 0, .4); }
+
+.led-note { margin: 2px 0 0; font: 400 15px/1.15 var(--hand); opacity: .62; text-align: center; }
+.led-card.led-off .led-swatches, .led-card.led-off .led-range, .led-card.led-off .led-modes { opacity: .5; }
+
+@media (max-width: 520px) { .led-card { width: min(292px, 92vw); } }
+@media (prefers-reduced-motion: reduce) { .led-switch i::after, .led-swatch, .led-mode, .led-switch { transition: none; } }

@@ -1,0 +1,68 @@
+/* Chadows 95 games + calculator (os-games). Every selector is scoped under .os-root. */
+
+/* --- first-person games (Slop Cop 3D, Kill -9) ------------------------------------------------------------------ */
+.os-root .fps-root { width: 100%; height: 100%; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.os-root .fps-canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; cursor: crosshair; flex: none; }
+
+/* --- shared About / How to play boxes --------------------------------------------------------------------------- */
+.os-root .gm-about { display: flex; flex-direction: column; gap: 8px; max-width: 320px; }
+.os-root .gm-about p { margin: 0; line-height: 1.35; }
+.os-root .gm-about-work { display: flex; gap: 8px; padding: 6px; align-items: flex-start; }
+.os-root .gm-about-work > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.os-root .gm-about-work i { font-style: normal; color: var(--w95-gray); }
+.os-root .gm-help { display: flex; flex-direction: column; gap: 8px; max-width: 350px; }
+.os-root .gm-help p { margin: 0; line-height: 1.35; }
+.os-root .gm-help table { border-collapse: collapse; }
+.os-root .gm-help th { text-align: left; font-weight: 700; padding: 2px 12px 2px 0; white-space: nowrap; vertical-align: top; }
+.os-root .gm-help td { padding: 2px 0; line-height: 1.3; }
+.os-root .gm-help .gm-help-note { padding-top: 6px; color: var(--w95-gray); }
+
+/* --- Bugsweeper ------------------------------------------------------------------------------------------------- */
+.os-root .bs-root { display: inline-flex; flex-direction: column; gap: 5px; padding: 5px; width: max-content; background: var(--w95-face); }
+.os-root .bs-top { display: flex; align-items: center; justify-content: space-between; padding: 4px 5px; gap: 6px; background: #33406a; }
+.os-root .bs-counter { display: block; width: 61px; height: 36px; image-rendering: pixelated; }
+.os-root .bs-duck { width: 36px; height: 36px; min-width: 0; padding: 0; display: flex; align-items: center; justify-content: center; }
+.os-root .bs-duck canvas { width: 26px; height: 26px; display: block; }
+.os-root .bs-duck:active canvas { transform: translate(1px, 1px); }
+.os-root .bs-field { position: relative; padding: 0; line-height: 0; align-self: center; }
+.os-root .bs-board { display: block; image-rendering: pixelated; cursor: default; touch-action: none; }
+.os-root .bs-veil { position: absolute; inset: 0; background: #33406a; color: #ffd23c; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; line-height: 1.2; text-align: center; padding: 8px; }
+.os-root .bs-veil[hidden] { display: none; }
+.os-root .bs-veil b { font-size: 16px; letter-spacing: 2px; }
+.os-root .bs-veil span { color: #c9d2f0; }
+
+/* --- OctoTetris ------------------------------------------------------------------------------------------------- */
+.os-root .ot-root { position: relative; display: inline-block; line-height: 0; background: #0c1226; width: max-content; }
+.os-root .ot-canvas { display: block; width: 474px; height: 332px; }
+.os-root .ot-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(8, 12, 26, 0.86); line-height: 1.3; }
+.os-root .ot-overlay[hidden] { display: none; }
+.os-root .ot-card { width: 400px; max-width: 92%; background: #141d38; border: 2px solid #ffd23c; box-shadow: 4px 4px 0 #05070f; color: #dfe6ff; padding: 12px 16px; }
+.os-root .ot-card.small { width: 300px; text-align: center; }
+.os-root .ot-card h2 { margin: 0; font-size: 20px; letter-spacing: 3px; color: #ffd23c; }
+.os-root .ot-card .ot-sub { margin: 2px 0 8px; color: #8fa0d8; }
+.os-root .ot-card p { margin: 6px 0; }
+.os-root .ot-card ul { margin: 0 0 10px; padding: 0 0 0 16px; }
+.os-root .ot-card li { margin: 3px 0; }
+.os-root .ot-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.os-root .ot-card.small .ot-row { justify-content: center; }
+.os-root .ot-row span { color: #8fa0d8; }
+
+/* --- Calculator --------------------------------------------------------------------------------------------------- */
+.os-root .calc-root { display: inline-flex; flex-direction: column; gap: 6px; padding: 8px; width: max-content; background: var(--w95-face); }
+.os-root .calc-display { height: 24px; line-height: 20px; padding: 2px 6px; text-align: right; font-size: 13px; white-space: nowrap; overflow: hidden; }
+.os-root .calc-display.err { text-align: left; font-size: 11px; }
+.os-root .calc-top { display: grid; grid-template-columns: 30px 1fr 1fr 1fr; gap: 4px; align-items: center; }
+.os-root .calc-mem { height: 23px; display: flex; align-items: center; justify-content: center; font-weight: 700; padding: 0; }
+.os-root .calc-pad { display: grid; grid-template-columns: repeat(6, 36px); gap: 4px; }
+.os-root .calc-pad .calc-key:nth-child(6n + 1) { margin-right: 6px; }
+.os-root .calc-key { min-width: 0; width: auto; height: 26px; padding: 0; }
+.os-root .calc-key.blue { color: #0000c0; }
+.os-root .calc-key.red { color: #c00000; }
+.os-root .calc-units { margin: 2px 0 0; padding: 6px 8px 8px; border: 1px solid var(--w95-shadow); box-shadow: 1px 1px 0 var(--w95-hi), inset 1px 1px 0 var(--w95-hi); display: flex; flex-direction: column; gap: 5px; width: 0; min-width: 100%; box-sizing: border-box; }
+.os-root .calc-units[hidden] { display: none; }
+.os-root .calc-units legend { padding: 0 4px; }
+.os-root .calc-unit-row { display: flex; align-items: center; gap: 6px; }
+.os-root .calc-unit-row .w95-select { flex: 1; min-width: 0; }
+.os-root .calc-unit-out { padding: 3px 6px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.os-root .calc-unit-def { color: #404040; line-height: 1.25; }
+.os-root .calc-unit-note { line-height: 1.25; font-style: italic; }

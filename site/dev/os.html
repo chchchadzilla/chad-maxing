@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chadows 95 — standalone dev page</title>
+<link rel="icon" href="data:,">
+<!--
+  Mounts Chadows 95 without the 3D room, scaled to fit the viewport, and powers it on straight away.
+
+    ?slow              play the real boot (POST → splash → desktop) instead of the fast path
+    ?run=<cmdline>     run a command once the desktop is up        ?run=notepad   ?run=explorer C:\Projects
+    ?res=1024x768      start at this logical resolution (640x480 | 800x600 | 1024x768)
+    ?off               mount but leave the machine off (click the screen or press Enter to boot)
+    ?tilt              pin the OS with a perspective matrix3d, like the CRT in the room (tests os.toLocal)
+    ?scale=1           fixed scale instead of fit-to-viewport (1 = pixel exact)
+    ?osapps=core       (kernel) load only os-core's own apps; see the header of src/os/kernel.js
+
+  Globals: __os, __ctx, __bus, __audio.   Not referenced by the shipped site.
+-->
+<link rel="stylesheet" href="../styles/win95.css">
+<style>
+  @font-face { font-family: "VT323"; src: url("../assets/fonts/vt323.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Archivo"; src: url("../assets/fonts/archivo-var.ttf") format("truetype"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+  @font-face { font-family: "Cormorant"; src: url("../assets/fonts/cormorant-500.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Cormorant"; src: url("../assets/fonts/cormorant-500-italic.ttf") format("truetype"); font-weight: 500; font-style: italic; font-display: swap; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #17120e; }
+  body { background: radial-gradient(ellipse at 50% 40%, #3a2c20 0%, #17120e 75%); font: 13px/1.4 system-ui, sans-serif; color: #f3e2bc; }
+  #os-layer { position: fixed; inset: 0; }
+  #os-layer > .os-root { box-shadow: 0 0 0 10px #2a2622, 0 0 0 12px #000, 0 24px 60px rgba(0, 0, 0, .6); }
+  #dev-card { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); max-width: 420px; z-index: 50; background: #fdf6e3; color: #3a2618;
+    border: 2px solid #3a2618; border-radius: 10px; padding: 10px 14px; box-shadow: 4px 4px 0 #3a2618; cursor: pointer; }
+  #dev-card b { display: block; } #dev-card small { opacity: .7; }
+</style>
+</head>
+<body class="os-active">
+<div id="os-layer" data-ui></div>
+<script type="module">
+import { bus, state } from '../src/core/bus.js';
+import { audio } from '../src/core/audio.js';
+import { DB, PROJECTS, CATEGORIES, byId } from '../data/projects.js';
+import { mount } from '../src/os/kernel.js';
+
+const qs = new URLSearchParams(location.search);
+const layer = document.getElementById('os-layer');
+
+// The real HUD (core/ui.js) needs the site's #hud/#overlays markup; here a small stand-in is enough to prove the
+// fallbacks work (os.openProject → ui.showProject when the project viewer app is not installed).
+const h = (tag, attrs = {}, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v; else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
+    else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+    else if (k === 'text') el.textContent = v; else if (k === 'html') el.innerHTML = v; else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  return el;
+};
+let card = null;
+const ui = {
+  h, modalOpen: false, lastProject: null,
+  toast(text) { ui.card(text, ''); },
+  setHint() {},
+  card(title, sub) {
+    card?.remove();
+    card = h('div', { id: 'dev-card', 'data-ui': true, onclick: () => { card.remove(); card = null; } }, h('b', { text: title }), h('small', { text: sub }));
+    document.body.append(card);
+    clearTimeout(ui._t); ui._t = setTimeout(() => { card?.remove(); card = null; }, 4200);
+  },
+  showProject(id) { const p = byId[id]; if (!p) return; ui.lastProject = id; ui.card(`${p.id} · ${p.name}`, `HUD project card stand-in (the project viewer app is not installed). ${p.type} — ${p.status}`); bus.emit('project:view', id); },
+  showIndex() { ui.card('All works', 'HUD index stand-in'); },
+};
+
+const ctx = { bus, state, audio, ui, DB, PROJECTS, CATEGORIES, byId, qs, room: {}, os: null }; // no engine / scroll / gsap here on purpose
+window.__ctx = ctx; window.__bus = bus;
+
+if (qs.get('res')) { // must be in place before the kernel reads its settings
+  try { const s = JSON.parse(localStorage.getItem('chadows95.settings') || '{}'); s['display.resolution'] = qs.get('res'); localStorage.setItem('chadows95.settings', JSON.stringify(s)); } catch { /* storage unavailable */ }
+}
+
+const os = await mount(ctx);
+ctx.os = os;
+layer.append(os.root);
+
+function fit() {
+  const fixed = Number(qs.get('scale'));
+  const s = fixed > 0 ? fixed : Math.min((innerWidth - 40) / os.width, (innerHeight - 40) / os.height);
+  const x = (innerWidth - os.width * s) / 2, y = (innerHeight - os.height * s) / 2;
+  const tilt = qs.has('tilt') ? ` perspective(1400px) rotateY(-13deg) rotateX(5deg) scale(.86)` : '';
+  Object.assign(os.root.style, { position: 'fixed', left: '0', top: '0', transformOrigin: qs.has('tilt') ? '50% 50%' : '0 0', transform: `translate(${x}px, ${y}px) scale(${s})${tilt}` });
+}
+fit();
+addEventListener('resize', fit);
+os.on('resolution', fit);
+
+bus.emit('os:active', true);
+bus.emit('os:visible', true);
+
+const run = qs.get('run');
+if (run) { const off = os.on('desktop', () => { off(); setTimeout(() => { if (!os.run(run)) console.warn(`[dev/os] ?run=${run} did not match anything`); }, 150); }); }
+if (!qs.has('off')) os.power(true, { fast: !qs.has('slow') });
+</script>
+</body>
+</html>
