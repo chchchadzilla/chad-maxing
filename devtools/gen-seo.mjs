@@ -33,11 +33,12 @@ export const ABOUT = {
   name: 'Chad Keith',
   alternateName: ['chadpkeith', 'chchchadzilla', 'Chad P. Keith'],
   jobTitle: 'CITO',
+  jobTitleFull: 'Chief Innovation & Technology Officer',
   employer: 'Fortuity',
   sameAs: ['https://github.com/chchchadzilla', 'https://www.linkedin.com/in/chadpkeith'],
   band: { name: 'Jameson', genre: 'Thrash metal', years: 10 },
-  knowsAbout: ['Software engineering', 'AI agents', 'Large language models', 'Psychometrics', 'Sales automation', 'Discord bots', 'Browser extensions', 'Security and infrastructure', 'Drumming', 'Thrash metal'],
-  bio: 'Chad Keith is the CITO at Fortuity and a builder with 105 shipped works: AI psychometrics (ConversaTrait), sales tooling (SharkSale), agent and developer tooling (Chode), meeting intelligence for Discord, browser utilities and a pile of websites. Before the software he spent ten years as the drummer of the thrash metal band Jameson.',
+  knowsAbout: ['Full-stack development', 'Software engineering', 'AI agents', 'Large language models', 'Psychometrics', 'Sales automation', 'Discord bots', 'Browser extensions', 'Security and infrastructure', 'Drumming', 'Thrash metal'],
+  bio: 'Chad Keith is a full-stack developer, the Chief Innovation & Technology Officer (CITO) at Fortuity, and the founder of ConversaTrait and SharkSale. 105 shipped works: AI psychometrics (ConversaTrait), sales tooling (SharkSale), agent and developer tooling (Chode), meeting intelligence for Discord, browser utilities and a pile of websites. Before the software he spent ten years as the drummer of the thrash metal band Jameson.',
 };
 
 // ---- helpers -------------------------------------------------------------------------------------------------------
@@ -114,7 +115,7 @@ ${rows}
     { '@type': 'ItemList', name: title, numberOfItems: PAGES.length, itemListElement: PAGES.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: url(p) })) },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Chad Keith', item: `${ORIGIN}/` }, { '@type': 'ListItem', position: 2, name: 'All works', item: `${ORIGIN}/works/` }] },
   ] };
-  return `${head({ title, desc, canonical: `${ORIGIN}/works/`, image: `${ORIGIN}/assets/img/og-card.jpg`, imageAlt: 'A wooden office door with the name Chad Keith across it.', up, extra: ld(graph) })}
+  return `${head({ title, desc, canonical: `${ORIGIN}/works/`, image: `${ORIGIN}/assets/img/og-card.jpg`, imageAlt: 'A cartoon of Chad Keith at his desk in a sunny office, under a sign that reads CHAD.MX.', up, extra: ld(graph) })}
 <body>
 <main class="wk">
   <nav class="wk-crumbs"><a href="${up}">Chad Keith</a> <span>/</span> All works</nav>
@@ -188,7 +189,7 @@ function llms() {
 This site (${ORIGIN}) is Chad Keith's portfolio. The home page is a first-person 3D office with a working retro PC ("Chadows 95"); the pages below are the same facts as plain HTML.
 
 - Also known as: ${ABOUT.alternateName.join(', ')}
-- Role: ${ABOUT.jobTitle} at ${ABOUT.employer}
+- Role: ${ABOUT.jobTitleFull} (${ABOUT.jobTitle}) at ${ABOUT.employer}; founder and CEO of ConversaTrait and SharkSale; full-stack developer
 - GitHub: https://github.com/chchchadzilla
 - LinkedIn: https://www.linkedin.com/in/chadpkeith
 - Music: drummer of the thrash metal band Jameson for ten years
@@ -197,7 +198,7 @@ This site (${ORIGIN}) is Chad Keith's portfolio. The home page is a first-person
 ${CATEGORIES.filter((c) => by(c).length).map((c) => `## ${c.name}\n\n${by(c).map((p) => `- [${p.name}](${url(p)}): ${p.type}. ${clip(p.desc, 200)}${p.links.length ? ` (${p.links.map((l) => l.url).join(', ')})` : ''}`).join('\n')}`).join('\n\n')}
 `;
 }
-const notFound = () => `${head({ title: 'Nothing here. Chad Keith', desc: 'That page does not exist.', canonical: `${ORIGIN}/`, image: `${ORIGIN}/assets/img/og-card.jpg`, imageAlt: 'A wooden office door with the name Chad Keith across it.', up: '/', extra: '<meta name="robots" content="noindex">' })}
+const notFound = () => `${head({ title: 'Nothing here. Chad Keith', desc: 'That page does not exist.', canonical: `${ORIGIN}/`, image: `${ORIGIN}/assets/img/og-card.jpg`, imageAlt: 'A cartoon of Chad Keith at his desk in a sunny office, under a sign that reads CHAD.MX.', up: '/', extra: '<meta name="robots" content="noindex">' })}
 <body>
 <main class="wk wk-one">
   <article class="wk-card">
@@ -256,17 +257,16 @@ async function cards() {
     }, { p: { id: p.id, name: p.name, status: p.status, type: p.type, desc: p.desc }, color: cat?.color || '#d8b25a', total: DB.total });
     fs.writeFileSync(path.join(SITE, 'assets', 'og', `${p.slug}.jpg`), Buffer.from(data.split(',')[1], 'base64'));
   }
-  // the home page's card: the opening shot (kept clean in devtools/ref/og-door.jpg) with a line that survives small previews
-  const door = fs.readFileSync(path.join(ROOT, 'devtools', 'ref', 'og-door.jpg')).toString('base64');
-  const main = await page.evaluate(async ({ door, total }) => {
-    const img = new Image(); img.src = 'data:image/jpeg;base64,' + door; await img.decode();
-    const W = 1200, H = 630, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.drawImage(img, 0, 0, W, H);
-    const g = x.createLinearGradient(0, 470, 0, H); g.addColorStop(0, 'rgba(20,12,6,0)'); g.addColorStop(0.55, 'rgba(20,12,6,.78)'); g.addColorStop(1, 'rgba(20,12,6,.92)'); x.fillStyle = g; x.fillRect(0, 470, W, 160);
-    x.textBaseline = 'alphabetic'; x.fillStyle = '#fdf6e3';
-    x.font = '38px "Patrick Hand"'; x.fillText(`${total} shipped works, one office, and a PC that still boots.`, 48, 590);
-    x.font = '700 24px "Archivo"'; x.fillStyle = '#d8b25a'; const t = 'CHAD.MX'; x.fillText(t, W - 48 - x.measureText(t).width, 588);
+  // the home page's card: Chad's own illustration (devtools/ref/og-source.jpg), fitted to 1200x630. It is 16:9, so a
+  // sliver comes off the top and the rest off the floor at the bottom; nothing with lettering is cut.
+  const src = fs.readFileSync(path.join(ROOT, 'devtools', 'ref', 'og-source.jpg')).toString('base64');
+  const main = await page.evaluate(async ({ src }) => {
+    const img = new Image(); img.src = 'data:image/jpeg;base64,' + src; await img.decode();
+    const W = 1200, H = 630, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+    const k = W / img.naturalWidth, h = img.naturalHeight * k, spare = Math.max(0, h - H);
+    x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, -spare * 0.18, W, h);
     return c.toDataURL('image/jpeg', 0.9);
-  }, { door, total: DB.total });
+  }, { src });
   fs.writeFileSync(path.join(SITE, 'assets', 'img', 'og-card.jpg'), Buffer.from(main.split(',')[1], 'base64'));
   // the touch icon, from the same mark as the favicon
   await page.setContent(`<body style="margin:0"><div style="width:180px;height:180px">${FAVICON.replace('rx="6"', 'rx="0"')}</div></body>`);
@@ -279,7 +279,7 @@ async function cards() {
 const HOME_TITLE = 'Chad Keith: CITO and builder. 105 works, one office.';
 const HOME_DESC = "Chad Keith's portfolio. Walk into the office, boot the old PC and dig through 105 shipped works: ConversaTrait, SharkSale, Chode, ChatRobber and more.";
 const person = () => ({ '@type': 'Person', '@id': PERSON_ID, name: ABOUT.name, alternateName: ABOUT.alternateName, url: `${ORIGIN}/`, image: `${ORIGIN}/assets/img/chad.jpg`,
-  jobTitle: ABOUT.jobTitle, worksFor: { '@type': 'Organization', name: ABOUT.employer }, description: ABOUT.bio, sameAs: ABOUT.sameAs, knowsAbout: ABOUT.knowsAbout,
+  jobTitle: ABOUT.jobTitleFull, worksFor: { '@type': 'Organization', name: ABOUT.employer }, description: ABOUT.bio, sameAs: ABOUT.sameAs, knowsAbout: ABOUT.knowsAbout,
   memberOf: { '@type': 'MusicGroup', name: ABOUT.band.name, genre: ABOUT.band.genre } });
 function homeBlocks() {
   const graph = { '@context': 'https://schema.org', '@graph': [
@@ -303,7 +303,7 @@ function homeBlocks() {
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A wooden office door with the name Chad Keith across it. The door is unlocked.">
+<meta property="og:image:alt" content="A cartoon of Chad Keith at his desk in a sunny office, under a sign that reads CHAD.MX.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(HOME_TITLE)}">
 <meta name="twitter:description" content="${esc(HOME_DESC)}">

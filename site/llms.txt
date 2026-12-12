@@ -1,11 +1,11 @@
 # Chad Keith
 
-> Chad Keith is the CITO at Fortuity and a builder with 105 shipped works: AI psychometrics (ConversaTrait), sales tooling (SharkSale), agent and developer tooling (Chode), meeting intelligence for Discord, browser utilities and a pile of websites. Before the software he spent ten years as the drummer of the thrash metal band Jameson.
+> Chad Keith is a full-stack developer, the Chief Innovation & Technology Officer (CITO) at Fortuity, and the founder of ConversaTrait and SharkSale. 105 shipped works: AI psychometrics (ConversaTrait), sales tooling (SharkSale), agent and developer tooling (Chode), meeting intelligence for Discord, browser utilities and a pile of websites. Before the software he spent ten years as the drummer of the thrash metal band Jameson.
 
 This site (https://chad.mx) is Chad Keith's portfolio. The home page is a first-person 3D office with a working retro PC ("Chadows 95"); the pages below are the same facts as plain HTML.
 
 - Also known as: chadpkeith, chchchadzilla, Chad P. Keith
-- Role: CITO at Fortuity
+- Role: Chief Innovation & Technology Officer (CITO) at Fortuity; founder and CEO of ConversaTrait and SharkSale; full-stack developer
 - GitHub: https://github.com/chchchadzilla
 - LinkedIn: https://www.linkedin.com/in/chadpkeith
 - Music: drummer of the thrash metal band Jameson for ten years
